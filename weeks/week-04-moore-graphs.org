@@ -217,7 +217,7 @@ multiplicity argument in the theorem is independent of numerical software.
    that the object itself does not exist.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
