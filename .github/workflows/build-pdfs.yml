@@ -1,0 +1,46 @@
+name: Build textbook PDFs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-pdfs:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Emacs and LaTeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            emacs-nox \
+            latexmk \
+            fonts-lmodern \
+            texlive-fonts-recommended \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-pictures
+
+      - name: Check Org source conventions
+        run: make check-org-style
+
+      - name: Export and compile the complete book and all weekly chapters
+        run: make ci
+
+      - name: Upload generated PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: graph-theory-course-pdfs
+          if-no-files-found: error
+          path: |
+            index.pdf
+            weeks/week-*.pdf
