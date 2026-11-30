@@ -32,6 +32,10 @@ for name, G in [("cycle C6", nx.cycle_graph(6)),
           "degrees =", sorted(set(dict(G.degree()).values())))
 #+end_src
 
+* Further reading: distance regularity and spectra
+
+Cayley graphs form a natural setting in which algebraic symmetry controls graph distances and eigenvalues. Huang, Lu, and Zhan (2025) study distance-regular Cayley graphs over certain semi-dihedral groups. Li and Liu (2025) obtain bounds for nontrivial extremal eigenvalues of finite non-bipartite Cayley graphs, relating spectral gaps to expansion. These papers illustrate two directions beyond the elementary material in this chapter \citep{HuangLuZhan2025,LiLiu2025}.
+
 * Exercises
 
 1. Show that automorphisms preserve degrees and distances.
