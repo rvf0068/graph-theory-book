@@ -44,6 +44,10 @@ for name, G in [("Petersen", nx.petersen_graph()),
           "bound =", bound, "defect =", bound - len(G))
 #+end_src
 
+* Recent extremal graph theory
+
+Extremal graph theory also studies local covering constraints. Chakraborti, Madani, Maheshwari, and Miraftab characterize extremal connected graphs in which every edge must lie in a clique of prescribed order, and solve a related minimum-edge problem when every edge must lie in at least two triangles. The paper appeared online in 2026 and in the January 2027 issue of the *Journal of Graph Theory* \citep{ChakrabortiEtAl2027}. This is an optional example of how a simple local condition can lead to a nontrivial global extremal problem.
+
 * Exercises
 
 1. Compute the defect of the 3-dimensional cube with respect to its actual
