@@ -5,74 +5,46 @@
 
 * Systems of distinct representatives
 
-Let $A_1,\ldots,A_n$ be finite sets.  A system of distinct representatives
-(SDR) is a choice $a_i\in A_i$ such that all choices are distinct.  The
-question of when an SDR exists is equivalent to a bipartite matching
-problem: join index $i$ to element $a$ whenever $a\in A_i$.
+Let \\(A_1,\ldots,A_n\\) be finite sets.  A system of distinct representatives (SDR) is a choice \\(a_i\in A_i\\) such that all choices are distinct.  The question of when an SDR exists is equivalent to a bipartite matching problem: join index \\(i\\) to element \\(a\\) whenever \\(a\in A_i\\).
 
 * Hall's condition
 
 #+begin_definition
-For a bipartite graph $G=(X,Y;E)$ and a subset $S\subseteq X$, let
-$N(S)\subseteq Y$ be the set of all neighbors of vertices in $S$.
+For a bipartite graph \\(G=(X,Y;E)\\) and a subset \\(S\subseteq X\\), let \\(N(S)\subseteq Y\\) be the set of all neighbors of vertices in \\(S\\).
 #+end_definition
 
 #+begin_theorem
-(Hall's Marriage Theorem.) A finite bipartite graph $G=(X,Y;E)$ has a
-matching saturating every vertex of $X$ if and only if
+(Hall's Marriage Theorem.) A finite bipartite graph \\(G=(X,Y;E)\\) has a matching saturating every vertex of \\(X\\) if and only if
 \[
 |N(S)|\geq |S|\qquad\text{for every }S\subseteq X.
 \]
 #+end_theorem
 
-The necessity is immediate: a matching saturating $S$ must assign its
-vertices to $|S|$ distinct neighbors.  Sufficiency is more interesting.
+The necessity is immediate: a matching saturating \\(S\\) must assign its vertices to \\(|S|\\) distinct neighbors.  Sufficiency is more interesting.
 
 #+begin_proof
-We prove sufficiency by induction on $|X|$.  The case $|X|=0$ is trivial.
+We prove sufficiency by induction on \\(|X|\\).  The case \\(|X|=0\\) is trivial.
 
-Suppose first that some nonempty proper subset $S\subset X$ satisfies
-$|N(S)|=|S|$.  The induced bipartite graph on $S\cup N(S)$ satisfies
-Hall's condition, so by induction it has a matching saturating $S$.
-For the remaining vertices $X\setminus S$, use the right part
-$Y\setminus N(S)$.  For any $T\subseteq X\setminus S$, Hall's condition
-for $S\cup T$ gives
+Suppose first that some nonempty proper subset \\(S\subset X\\) satisfies \\(|N(S)|=|S|\\).  The induced bipartite graph on \\(S\cup N(S)\\) satisfies Hall's condition, so by induction it has a matching saturating \\(S\\). For the remaining vertices \\(X\setminus S\\), use the right part \\(Y\setminus N(S)\\).  For any \\(T\subseteq X\setminus S\\), Hall's condition for \\(S\cup T\\) gives
 \[
 |N(S\cup T)|\geq |S|+|T|.
 \]
-Since $|N(S)|=|S|$, at least $|T|$ vertices of $N(T)$ lie outside
-$N(S)$.  Thus the remaining bipartite graph also satisfies Hall's
-condition.  Induction gives a matching saturating $X\setminus S$, and
-the two matchings combine.
+Since \\(|N(S)|=|S|\\), at least \\(|T|\\) vertices of \\(N(T)\\) lie outside \\(N(S)\\).  Thus the remaining bipartite graph also satisfies Hall's condition.  Induction gives a matching saturating \\(X\setminus S\\), and the two matchings combine.
 
-Now suppose no nonempty proper subset of $X$ has equality.  Then every
-nonempty proper $S\subset X$ satisfies $|N(S)|\geq|S|+1$.
-Choose $x\in X$ and a neighbor $y\in N(x)$; such a neighbor exists by
-Hall's condition.  Delete $x$ and $y$.  For every subset
-$T\subseteq X\setminus\{x\}$, the strict inequality before deletion
-ensures that at least $|T|$ neighbors remain.  The reduced graph satisfies
-Hall's condition, so induction gives a matching saturating
-$X\setminus\{x\}$.  Adding $xy$ completes the matching.
+Now suppose no nonempty proper subset of \\(X\\) has equality.  Then every nonempty proper \\(S\subset X\\) satisfies \\(|N(S)|\geq|S|+1\\). Choose \\(x\in X\\) and a neighbor \\(y\in N(x)\\); such a neighbor exists by Hall's condition.  Delete \\(x\\) and \\(y\\).  For every subset \\(T\subseteq X\setminus\{x\}\\), the strict inequality before deletion ensures that at least \\(|T|\\) neighbors remain.  The reduced graph satisfies Hall's condition, so induction gives a matching saturating \\(X\setminus\{x\}\\).  Adding \\(xy\\) completes the matching.
 #+end_proof
 
 The theorem is due to Philip Hall \citep{Hall1935}.
 
 * Systems of distinct representatives: an example
 
-Let
-$A_1=\{a,b\}$, $A_2=\{b,c\}$, and $A_3=\{a,c\}$.
-An SDR exists, for example $a,b,c$.  If instead
-$A_1=A_2=A_3=\{a,b\}$, no SDR exists: the three indices collectively
-have only two available representatives.  This is exactly the failure
-of Hall's condition for the full index set.
+Let \\(A_1=\{a,b\}\\), \\(A_2=\{b,c\}\\), and \\(A_3=\{a,c\}\\). An SDR exists, for example \\(a,b,c\\).  If instead \\(A_1=A_2=A_3=\{a,b\}\\), no SDR exists: the three indices collectively have only two available representatives.  This is exactly the failure of Hall's condition for the full index set.
 
 * Exercises
 
 1. Verify Hall's condition for the first example above.
-2. Find a family of four finite sets satisfying Hall's condition and
-   exhibit an SDR.
-3. Construct a bipartite graph where every vertex of $X$ has degree at
-   least one but no matching saturates $X$.
+2. Find a family of four finite sets satisfying Hall's condition and exhibit an SDR.
+3. Construct a bipartite graph where every vertex of \\(X\\) has degree at least one but no matching saturates \\(X\\).
 4. Translate a verbal assignment problem into Hall's condition.
 
 
