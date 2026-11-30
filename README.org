@@ -5,48 +5,54 @@
 
 * Graph Theory: Structures, Problems, and Connections
 
-This repository contains an evolving undergraduate textbook for a third-year graph theory course.  It emphasizes connections with linear algebra, group theory, probability, combinatorial optimization, and combinatorial topology.
+This repository contains an evolving undergraduate textbook for a third-year graph theory course. It emphasizes connections with linear algebra, group theory, probability, combinatorial optimization, and combinatorial topology.
 
-The book is written in Emacs Org mode.  Each week has a self-contained source file in =weeks/= and can be exported independently.  The master file [[file:index.org][index.org]] includes the weekly sources in order.
+The book is written in Emacs Org mode. Each week has a self-contained source file in =weeks/= and can be exported independently. The master file [[file:index.org][index.org]] includes the weekly sources in order.
 
 * Repository layout
 
 - =index.org=: master book and full-course export entry point.
 - =weeks/week-NN-*.org=: one self-contained Org source per teaching week.
-- =setup.org=: shared Org/LaTeX/TikZ configuration.
-- =bibliography.bib=: shared BibTeX database.
-- =Makefile=: convenience export targets.
-- =python-requirements.txt=: dependencies for computational examples.
+- =setup.org=: shared Org, LaTeX, theorem, and TikZ configuration.
+- =bibliography.bib=: shared BibTeX database, including selected recent research papers.
+- =Makefile=: targets for exporting and compiling the book and individual chapters.
+- =scripts/check-org-style.py=: automated checker for the source conventions.
+- =.github/workflows/build-pdfs.yml=: GitHub Actions PDF build.
+
+* House style
+
+Every prose paragraph is kept on one physical line; paragraphs are separated by blank lines. Inline mathematics uses =\(...\)= and displayed mathematics uses =\[...\]=. Do not use dollar signs as mathematics delimiters. These conventions are checked by =make check-org-style= and by GitHub Actions.
 
 * Exporting
 
-With GNU Emacs, Org mode, LaTeX, and TikZ installed:
+With GNU Emacs, Org mode, =latexmk=, and a LaTeX installation with TikZ:
 
 #+begin_src sh
+# Export and compile the complete textbook
 make book
-make book
+
+# Export and compile every chapter independently
 make all-weeks
+
+# Export only Week 4
 make week N=04
+
+# Check Org source conventions
 make check-org-style
+
+# Check optional Python dependencies
+python -m pip install -r python-requirements.txt
 make check-python
 #+end_src
 
-The weekly sources include =../setup.org= and cite =../bibliography.bib=.
-The master file uses the root-level setup and bibliography.  Weekly sources
-are included with =:only-contents t= so their metadata does not overwrite the
-master book's metadata.
+The weekly sources use =../setup.org= and the shared =../bibliography.bib=. The master book includes the weekly contents and prints a single consolidated bibliography. Individual weekly exports print their own bibliography.
 
-The Makefile uses Emacs' Org LaTeX exporter.  Bibliographies are handled
-with BibTeX/natbib.  A standard TeX distribution with TikZ is required.
+The GitHub Actions workflow runs on pushes and pull requests to =main= (and can be started manually). It checks the Org conventions, exports and compiles the complete book, exports and compiles all 16 weekly chapters separately, and uploads the resulting PDFs as a workflow artifact. A failure in Org export, LaTeX compilation, or bibliography processing fails the workflow.
 
 * Python examples
 
-Python is an optional laboratory tool.  Most examples use NetworkX; NumPy is
-used for numerical eigenvalue computations.  Computation illustrates small
-instances and supports experimentation, but it does not replace proof.
+Python is an optional laboratory tool. Most examples use NetworkX; NumPy is used for numerical linear algebra. Computation illustrates small instances and supports experimentation, but it does not replace mathematical proofs.
 
 * Status
 
-A GitHub Actions workflow builds the complete book and every weekly chapter as PDFs on pushes and pull requests.  The generated PDFs are uploaded as workflow artifacts.  This is a first working draft.  Chapter content, proofs, figures, code,
-references, and the export process will be reviewed and expanded iteratively.
-Please report suspected errors and export problems through GitHub issues.
+This is a first working draft. Chapter content, proofs, figures, code examples, references, and the PDF build process will be reviewed and expanded iteratively. Please report suspected mathematical errors, typographical problems, or export failures through GitHub issues.
