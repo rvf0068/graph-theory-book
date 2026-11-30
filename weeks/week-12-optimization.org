@@ -54,6 +54,10 @@ print("maximum flow:", value)
 print("minimum cut:", cut_value)
 #+end_src
 
+* Modern matching models
+
+Many applications attach preferences or utilities to the possible partners of each vertex. Kavitha (2026) studies maximum-utility matchings with popularity in bipartite graphs, where vertices rank their neighbors and matchings are compared according to how many vertices prefer one assignment to another. This is an optional glimpse of how classical matching theory develops into matching markets and algorithmic game theory \citep{Kavitha2026}.
+
 * Exercises
 
 1. Prove $\nu(G)\leq\tau(G)$ for every graph.
