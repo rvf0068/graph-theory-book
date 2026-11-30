@@ -5,50 +5,29 @@
 
 * The assignment problem
 
-Suppose a set $X$ of students must be assigned distinct projects from a set
-$Y$.  Not every student is prepared to undertake every project.  Construct
-a bipartite graph with an edge $xy$ when student $x$ is eligible for
-project $y$.  An assignment without conflicts is a matching.
+Suppose a set \\(X\\) of students must be assigned distinct projects from a set \\(Y\\).  Not every student is prepared to undertake every project.  Construct a bipartite graph with an edge \\(xy\\) when student \\(x\\) is eligible for project \\(y\\).  An assignment without conflicts is a matching.
 
 * Definitions
 
-A matching is a set of pairwise vertex-disjoint edges.  A vertex is saturated
-by a matching if it is incident with one of its edges.  A matching is
-perfect if it saturates every vertex.  A matching is maximum if it has
-largest possible cardinality.  It is maximal if no edge can be added to it
-while retaining the matching property.  Maximum implies maximal, but the
-converse need not hold.
+A matching is a set of pairwise vertex-disjoint edges.  A vertex is saturated by a matching if it is incident with one of its edges.  A matching is perfect if it saturates every vertex.  A matching is maximum if it has largest possible cardinality.  It is maximal if no edge can be added to it while retaining the matching property.  Maximum implies maximal, but the converse need not hold.
 
 * Augmenting paths
 
-Given a matching $M$, a path is $M$-alternating if its edges alternate
-between edges outside $M$ and edges in $M$.  An augmenting path begins and
-ends at unmatched vertices, with first and last edges outside $M$.
-Replacing the matched edges on such a path by its unmatched edges increases
-the matching size by one.
+Given a matching \\(M\\), a path is \\(M\\)-alternating if its edges alternate between edges outside \\(M\\) and edges in \\(M\\).  An augmenting path begins and ends at unmatched vertices, with first and last edges outside \\(M\\). Replacing the matched edges on such a path by its unmatched edges increases the matching size by one.
 
 #+begin_theorem
-A matching $M$ is maximum if and only if there is no $M$-augmenting path.
+A matching \\(M\\) is maximum if and only if there is no \\(M\\)-augmenting path.
 #+end_theorem
 
 #+begin_proof
-If an augmenting path exists, toggling membership of its edges increases
-the size of the matching by one, so $M$ is not maximum.
+If an augmenting path exists, toggling membership of its edges increases the size of the matching by one, so \\(M\\) is not maximum.
 
-Conversely, suppose $M'$ is a matching with $|M'|>|M|$.  Consider the
-symmetric difference $M\triangle M'$.  Every vertex has degree at most
-two in this subgraph, so each component is an alternating path or an
-alternating cycle.  Since $M'$ has more edges overall, some path component
-contains one more edge of $M'$ than of $M$.  Its endpoints are unmatched
-by $M$, and it is an $M$-augmenting path.
+Conversely, suppose \\(M'\\) is a matching with \\(|M'|>|M|\\).  Consider the symmetric difference \\(M\triangle M'\\).  Every vertex has degree at most two in this subgraph, so each component is an alternating path or an alternating cycle.  Since \\(M'\\) has more edges overall, some path component contains one more edge of \\(M'\\) than of \\(M\\).  Its endpoints are unmatched by \\(M\\), and it is an \\(M\\)-augmenting path.
 #+end_proof
 
 * Bipartite matching
 
-For bipartite graphs, matchings are especially important because they model
-assignments, scheduling, and resource allocation.  Hall's theorem, developed
-in the next chapter, gives an exact condition for a matching saturating one
-side.
+For bipartite graphs, matchings are especially important because they model assignments, scheduling, and resource allocation.  Hall's theorem, developed in the next chapter, gives an exact condition for a matching saturating one side.
 
 * Python example
 
