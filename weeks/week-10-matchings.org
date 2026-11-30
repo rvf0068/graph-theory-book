@@ -56,8 +56,7 @@ Matching theory is both a classical subject and a source of techniques used thro
 * Exercises
 
 1. Give an example of a maximal matching that is not maximum.
-2. Prove that toggling the edges of an augmenting path increases matching
-   size by one.
+2. Prove that toggling the edges of an augmenting path increases matching size by one.
 3. Prove the symmetric-difference characterization used in the theorem.
 4. Model a small scheduling problem as a bipartite matching problem.
 
