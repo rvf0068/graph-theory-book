@@ -24,7 +24,7 @@ Let \\(n=R(r-1,s)+R(r,s-1)\\) and choose a vertex \\(v\\) in an \\(n\\)-vertex g
 In the first case, the induced graph on the neighbors of \\(v\\) contains either a clique of order \\(r-1\\) or an independent set of order \\(s\\).  The former extends with \\(v\\) to a clique of order \\(r\\); the latter is already sufficient.  The second case is analogous, using the nonneighbors of \\(v\\).  Therefore every graph on \\(n\\) vertices has the required configuration.
 #+end_proof
 
-* A probabilistic lower bound for $R(k,k)$
+* A probabilistic lower bound for \(R(k,k)\)
 
 Choose \\(G\\) uniformly from all graphs on \\(n\\) labelled vertices, equivalently choose each edge independently with probability \\(1/2\\).  Let \\(X\\) count the \\(k\\)-cliques and the independent \\(k\\)-sets.
 
@@ -41,7 +41,7 @@ for every integer \\(n\\) satisfying the displayed inequality.  This is a basic 
 
 The classical probabilistic method in Ramsey theory goes back to Erdős \citep{Erdos1947}; see \citep{Bollobas1998} for a systematic treatment.
 
-* Python: estimate the number of monochromatic $k$-sets
+* Python: estimate the number of monochromatic \(k\)-sets
 
 #+begin_src python :results output :exports both
 from math import comb
@@ -59,11 +59,11 @@ Alvarado, Kohayakawa, Morris, and Mota (2026) prove a canonical Ramsey theorem f
 
 * Exercises
 
-1. Use the recurrence to prove $R(3,3)\leq6$.
-2. Prove $R(3,3)=6$ by giving a graph on five vertices with no triangle
+1. Use the recurrence to prove \(R(3,3)\leq6\).
+2. Prove \(R(3,3)=6\) by giving a graph on five vertices with no triangle
    and no independent triple.
-3. Derive the expectation formula for the number of $k$-cliques alone.
-4. Explain why $\mathbb{E}[X]<1$ implies that at least one graph has no
+3. Derive the expectation formula for the number of \(k\)-cliques alone.
+4. Explain why \(\mathbb{E}[X]<1\) implies that at least one graph has no
    counted bad configurations.
 5. Compare the probabilistic argument with an explicit construction.
 
