@@ -24,6 +24,7 @@ jobs:
             emacs-nox \
             latexmk \
             fonts-lmodern \
+            lmodern \
             texlive-fonts-recommended \
             texlive-latex-base \
             texlive-latex-recommended \
