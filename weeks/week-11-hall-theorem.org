@@ -76,7 +76,7 @@ of Hall's condition for the full index set.
 4. Translate a verbal assignment problem into Hall's condition.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
