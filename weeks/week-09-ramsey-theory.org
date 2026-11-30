@@ -81,7 +81,7 @@ for n in range(8, 20):
 5. Compare the probabilistic argument with an explicit construction.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
