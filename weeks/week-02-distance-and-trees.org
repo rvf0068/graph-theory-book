@@ -11,8 +11,7 @@ If \\(u\\) and \\(v\\) lie in the same connected component of \\(G\\), the dista
 
 The eccentricity of \\(v\\) is \\(e(v)=\max_{u\in V(G)}\dist(v,u)\\) within a connected graph.  The radius and diameter are
 \[
-\mathrm{rad}(G)=\min_v e(v),\qquad
-\diam(G)=\max_v e(v).
+\mathrm{rad}(G)=\min_v e(v),\qquad \diam(G)=\max_v e(v).
 \]
 A central vertex has minimum eccentricity; a peripheral vertex has maximum eccentricity.
 
@@ -74,35 +73,25 @@ Every connected graph has a spanning tree: repeatedly delete an edge from a cycl
 \end{center}
 #+end_export
 
-The left graph has cycles; the thick edges on the right can be chosen as a
-spanning tree.  Different spanning trees may exist for the same graph.
+The left graph has cycles; the thick edges on the right can be chosen as a spanning tree.  Different spanning trees may exist for the same graph.
 
 * Bridges and cut vertices
 
-An edge is a bridge if deleting it increases the number of connected
-components.  A vertex is a cut vertex if deleting it (and its incident
-edges) increases the number of components.
+An edge is a bridge if deleting it increases the number of connected components.  A vertex is a cut vertex if deleting it (and its incident edges) increases the number of components.
 
 #+begin_proposition
 An edge of a graph is a bridge if and only if it belongs to no cycle.
 #+end_proposition
 
 #+begin_proof
-If an edge \\(uv\\) lies on a cycle, the remainder of that cycle gives a
-\\(u\\)--\\(v\\) path after deleting the edge.  Any path that formerly used the
-edge can replace that step by this alternate path, so connected components
-do not split.
+If an edge \\(uv\\) lies on a cycle, the remainder of that cycle gives a \\(u\\)--\\(v\\) path after deleting the edge.  Any path that formerly used the edge can replace that step by this alternate path, so connected components do not split.
 
-Conversely, if \\(uv\\) lies on no cycle, there is no alternate \\(u\\)--\\(v\\) path.
-Deleting \\(uv\\) therefore separates \\(u\\) from \\(v\\) in their former component.
+Conversely, if \\(uv\\) lies on no cycle, there is no alternate \\(u\\)--\\(v\\) path. Deleting \\(uv\\) therefore separates \\(u\\) from \\(v\\) in their former component.
 #+end_proof
 
 * Breadth-first search and distance layers
 
-Fix a root \\(r\\).  The \\(i\\)th distance layer is
-\\(L_i(r)=\{v:\dist(r,v)=i\}\\).  Every edge joins vertices in the same or
-consecutive layers.  Breadth-first search (BFS) discovers vertices in
-nondecreasing distance from the root and constructs a shortest-path tree.
+Fix a root \\(r\\).  The \\(i\\)th distance layer is \\(L_i(r)=\{v:\dist(r,v)=i\}\\).  Every edge joins vertices in the same or consecutive layers.  Breadth-first search (BFS) discovers vertices in nondecreasing distance from the root and constructs a shortest-path tree.
 
 #+begin_src python :results output :exports both
 import networkx as nx
@@ -125,14 +114,10 @@ print("girth:", girth)
 
 1. Prove that a tree with at least two vertices has at least two leaves.
 2. Show that every connected graph has a spanning tree.
-3. Prove that a connected graph is a tree if and only if each edge is a
-   bridge.
-4. Determine the radius and diameter of a complete bipartite graph
-   \\(K_{m,n}\\).
-5. Show that every connected graph has at least \\(n-1\\) edges, with equality
-   exactly for trees.
-6. Use BFS to find shortest paths in a graph of your choice; explain why the
-   search order guarantees shortest-path distances.
+3. Prove that a connected graph is a tree if and only if each edge is a bridge.
+4. Determine the radius and diameter of a complete bipartite graph \\(K_{m,n}\\).
+5. Show that every connected graph has at least \\(n-1\\) edges, with equality exactly for trees.
+6. Use BFS to find shortest paths in a graph of your choice; explain why the search order guarantees shortest-path distances.
 
 
 * References :localbib:
