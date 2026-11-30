@@ -46,22 +46,69 @@ algebra examples also use NumPy.
 
 * Chapters
 
-#+include: "weeks/week-01-foundations.org" :lines "5-"
-#+include: "weeks/week-02-distance-and-trees.org" :lines "5-"
-#+include: "weeks/week-03-degree-diameter.org" :lines "5-"
-#+include: "weeks/week-04-moore-graphs.org" :lines "5-"
-#+include: "weeks/week-05-extremal-graphs.org" :lines "5-"
-#+include: "weeks/week-06-cayley-graphs.org" :lines "5-"
-#+include: "weeks/week-07-groups-and-graphs.org" :lines "5-"
-#+include: "weeks/week-08-random-graphs.org" :lines "5-"
-#+include: "weeks/week-09-ramsey-theory.org" :lines "5-"
-#+include: "weeks/week-10-matchings.org" :lines "5-"
-#+include: "weeks/week-11-hall-theorem.org" :lines "5-"
-#+include: "weeks/week-12-optimization.org" :lines "5-"
-#+include: "weeks/week-13-graphs-and-homotopy.org" :lines "5-"
-#+include: "weeks/week-14-simplicial-complexes.org" :lines "5-"
-#+include: "weeks/week-15-euler-characteristic.org" :lines "5-"
-#+include: "weeks/week-16-projects-and-perspectives.org" :lines "5-"
+* Week 1. Foundations of Graph Theory
+
+#+include: "weeks/week-01-foundations.org" :lines "5-" :minlevel 2
+
+* Week 2. Distance, Trees, and Connectivity
+
+#+include: "weeks/week-02-distance-and-trees.org" :lines "5-" :minlevel 2
+
+* Week 3. The Degree--Diameter Problem and the Moore Bound
+
+#+include: "weeks/week-03-degree-diameter.org" :lines "5-" :minlevel 2
+
+* Week 4. Moore Graphs, Adjacency Matrices, and Eigenvalues
+
+#+include: "weeks/week-04-moore-graphs.org" :lines "5-" :minlevel 2
+
+* Week 5. Beyond the Moore Bound: Extremal Graphs and Defect
+
+#+include: "weeks/week-05-extremal-graphs.org" :lines "5-" :minlevel 2
+
+* Week 6. Cayley Graphs and Group Theory
+
+#+include: "weeks/week-06-cayley-graphs.org" :lines "5-" :minlevel 2
+
+* Week 7. Symmetry, Automorphisms, and Cayley Graphs
+
+#+include: "weeks/week-07-groups-and-graphs.org" :lines "5-" :minlevel 2
+
+* Week 8. Random Graphs and Expectation
+
+#+include: "weeks/week-08-random-graphs.org" :lines "5-" :minlevel 2
+
+* Week 9. Ramsey Theory and the Probabilistic Method
+
+#+include: "weeks/week-09-ramsey-theory.org" :lines "5-" :minlevel 2
+
+* Week 10. Matchings and Assignments
+
+#+include: "weeks/week-10-matchings.org" :lines "5-" :minlevel 2
+
+* Week 11. Hall's Marriage Theorem
+
+#+include: "weeks/week-11-hall-theorem.org" :lines "5-" :minlevel 2
+
+* Week 12. Vertex Covers, König's Theorem, and Flows
+
+#+include: "weeks/week-12-optimization.org" :lines "5-" :minlevel 2
+
+* Week 13. Graphs as Topological Spaces
+
+#+include: "weeks/week-13-graphs-and-homotopy.org" :lines "5-" :minlevel 2
+
+* Week 14. Simplicial Complexes
+
+#+include: "weeks/week-14-simplicial-complexes.org" :lines "5-" :minlevel 2
+
+* Week 15. Euler Characteristic and Topological Invariants
+
+#+include: "weeks/week-15-euler-characteristic.org" :lines "5-" :minlevel 2
+
+* Week 16. Synthesis, Projects, and Further Directions
+
+#+include: "weeks/week-16-projects-and-perspectives.org" :lines "5-" :minlevel 2
 
 * Bibliography
 
