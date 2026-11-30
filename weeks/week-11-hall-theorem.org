@@ -40,6 +40,10 @@ The theorem is due to Philip Hall \citep{Hall1935}.
 
 Let \\(A_1=\{a,b\}\\), \\(A_2=\{b,c\}\\), and \\(A_3=\{a,c\}\\). An SDR exists, for example \\(a,b,c\\).  If instead \\(A_1=A_2=A_3=\{a,b\}\\), no SDR exists: the three indices collectively have only two available representatives.  This is exactly the failure of Hall's condition for the full index set.
 
+* Beyond existence: counting matchings
+
+Hall's theorem answers an existence question. A different problem asks how many maximum matchings a bipartite graph must contain. Kostochka, West, and Xiang (2024) establish sharp lower bounds for the number of maximum matchings in bipartite multigraphs, showing that the structure forced by matching conditions can be studied quantitatively as well as qualitatively \citep{KostochkaWestXiang2024}.
+
 * Exercises
 
 1. Verify Hall's condition for the first example above.
