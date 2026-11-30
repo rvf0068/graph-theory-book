@@ -51,9 +51,9 @@ A modern refinement of Ramsey theory asks not only for monochromatic subgraphs, 
 
 * Exercises
 
-1. Derive the expected number of edges in $G(n,p)$.
+1. Derive the expected number of edges in \(G(n,p)\).
 2. For a fixed triangle, compute the probability that all its edges occur.
-3. Let $X$ count triangles in $G(n,p)$.  Derive $\mathbb{E}[X]$.
+3. Let \(X\) count triangles in \(G(n,p)\).  Derive \(\mathbb{E}[X]\).
 4. Explain why linearity of expectation does not require independence.
 
 
