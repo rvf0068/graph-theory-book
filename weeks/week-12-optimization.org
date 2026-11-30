@@ -5,7 +5,7 @@
 
 * Vertex covers
 
-A vertex cover of a graph is a set of vertices meeting every edge.  The minimum size of a vertex cover is denoted \\(\tau(G)\\).  The maximum size of a matching is denoted \\(\nu(G)\\).
+A vertex cover of a graph is a set of vertices meeting every edge.  The minimum size of a vertex cover is denoted \(\tau(G)\).  The maximum size of a matching is denoted \(\nu(G)\).
 
 For every graph,
 \[
@@ -26,12 +26,12 @@ A proof can be built from a maximum matching and the vertices reachable from unm
 
 * Network flows
 
-A flow network is a directed graph with a source \\(s\\), a sink \\(t\\), and nonnegative capacities on edges.  A flow assigns a value to each edge, respects capacity constraints, and satisfies conservation at every vertex other than \\(s\\) and \\(t\\).
+A flow network is a directed graph with a source \(s\), a sink \(t\), and nonnegative capacities on edges.  A flow assigns a value to each edge, respects capacity constraints, and satisfies conservation at every vertex other than \(s\) and \(t\).
 
-A cut is a partition \\((S,T)\\) with \\(s\in S\\) and \\(t\in T\\).  Its capacity is the sum of capacities of directed edges from \\(S\\) to \\(T\\).
+A cut is a partition \((S,T)\) with \(s\in S\) and \(t\in T\).  Its capacity is the sum of capacities of directed edges from \(S\) to \(T\).
 
 #+begin_theorem
-(Max-flow min-cut theorem.) The maximum value of a feasible flow equals the minimum capacity of an \\(s\\)--\\(t\\) cut.
+(Max-flow min-cut theorem.) The maximum value of a feasible flow equals the minimum capacity of an \(s\)--\(t\) cut.
 #+end_theorem
 
 The theorem connects optimization of a numerical function with a combinatorial obstruction.  In a bipartite assignment network, unit capacities recover matching problems.
