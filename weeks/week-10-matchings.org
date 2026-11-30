@@ -79,7 +79,7 @@ print("assignment:", {x: M[x] for x in students})
 4. Model a small scheduling problem as a bipartite matching problem.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
