@@ -5,59 +5,43 @@
 
 * Why graphs?
 
-Many mathematical situations involve objects together with pairwise relations:
-cities connected by roads, people linked by acquaintance, tasks that conflict,
-or states joined by allowed transitions.  A graph records precisely this
-information while ignoring irrelevant details such as the shape or length of
-the drawn edges.
+Many mathematical situations involve objects together with pairwise relations: cities connected by roads, people linked by acquaintance, tasks that conflict, or states joined by allowed transitions.  A graph records precisely this information while ignoring irrelevant details such as the shape or length of the drawn edges.
 
-A graph is not the picture used to represent it.  It is the abstract
-incidence structure that the picture encodes.
+A graph is not the picture used to represent it.  It is the abstract incidence structure that the picture encodes.
 
 * Definitions and notation
 
 #+begin_definition
-A (finite, simple, undirected) graph is an ordered pair $G=(V,E)$, where $V$
-is a finite set and $E$ is a set of two-element subsets of $V$.  The elements
-of $V$ are called vertices and the elements of $E$ are called edges.
+A (finite, simple, undirected) graph is an ordered pair \\(G=(V,E)\\), where \\(V\\) is a finite set and \\(E\\) is a set of two-element subsets of \\(V\\).  The elements of \\(V\\) are called vertices and the elements of \\(E\\) are called edges.
 #+end_definition
 
-If $u,v\in V$ and $\{u,v\}\in E$, we say that $u$ and $v$ are adjacent, or
-that they are neighbors.  We often write $uv$ for the edge $\{u,v\}$.
-The order and size of $G$ are $|V|$ and $|E|$, respectively.
+If \\(u,v\in V\\) and \\(\{u,v\}\in E\\), we say that \\(u\\) and \\(v\\) are adjacent, or that they are neighbors.  We often write \\(uv\\) for the edge \\(\{u,v\}\\). The order and size of \\(G\\) are \\(|V|\\) and \\(|E|\\), respectively.
 
-A simple graph has no loops and no multiple edges.  Unless explicitly stated
-otherwise, all graphs in this book are finite, simple, and undirected.
+A simple graph has no loops and no multiple edges.  Unless explicitly stated otherwise, all graphs in this book are finite, simple, and undirected.
 
 #+begin_definition
-The degree of a vertex $v$, denoted $d(v)$ or $\deg(v)$, is the number of
-edges incident with $v$.  A vertex of degree zero is isolated; a vertex of
-degree one is a leaf.
+The degree of a vertex \\(v\\), denoted \\(d(v)\\) or \\(\deg(v)\\), is the number of edges incident with \\(v\\).  A vertex of degree zero is isolated; a vertex of degree one is a leaf.
 #+end_definition
 
-The maximum and minimum degrees are
-$\Delta(G)=\max_{v\in V}d(v)$ and
-$\delta(G)=\min_{v\in V}d(v)$.
+The maximum and minimum degrees are \\(\Delta(G)=\max_{v\in V}d(v)\\) and \\(\delta(G)=\min_{v\in V}d(v)\\).
 
-#+begin_example
-The path $P_4$ has four vertices and three edges.  Its two end vertices have
-degree one and its two internal vertices have degree two.  The cycle $C_5$
-has five vertices, five edges, and every vertex has degree two.
-#+end_example
+#+begin_quote
+The path \\(P_4\\) has four vertices and three edges.  Its two end vertices have degree one and its two internal vertices have degree two.  The cycle \\(C_5\\) has five vertices, five edges, and every vertex has degree two.
+#+end_quote
 
 #+begin_export latex
 \begin{center}
 \begin{tikzpicture}[scale=1, every node/.style={circle,draw,inner sep=2pt}]
-\node (a) at (0,0) {$v_1$};
-\node (b) at (1.4,0) {$v_2$};
-\node (c) at (2.8,0) {$v_3$};
-\node (d) at (4.2,0) {$v_4$};
+\node (a) at (0,0) {\\(v_1\\)};
+\node (b) at (1.4,0) {\\(v_2\\)};
+\node (c) at (2.8,0) {\\(v_3\\)};
+\node (d) at (4.2,0) {\\(v_4\\)};
 \draw (a)--(b)--(c)--(d);
 \end{tikzpicture}
 \qquad
 \begin{tikzpicture}[scale=0.85, every node/.style={circle,draw,inner sep=2pt}]
 \foreach \i/\a in {1/90,2/18,3/-54,4/-126,5/162}
- {\node (v\i) at (\a:1.2) {$v_{\i}$};}
+ {\node (v\i) at (\a:1.2) {\\(v_{\i}\\)};}
 \draw (v1)--(v2)--(v3)--(v4)--(v5)--(v1);
 \end{tikzpicture}
 \end{center}
@@ -66,16 +50,16 @@ has five vertices, five edges, and every vertex has degree two.
 * The handshaking lemma
 
 #+begin_theorem
-For every finite graph $G=(V,E)$,
+For every finite graph \\(G=(V,E)\\),
 \[
 \sum_{v\in V}d(v)=2|E|.
 \]
 #+end_theorem
 
 #+begin_proof
-Count incidences $(v,e)$ with $v$ an endpoint of $e$.  Counting first by
-vertices gives $\sum_v d(v)$.  Every edge has exactly two endpoints, so
-counting by edges gives $2|E|$.  The two counts concern the same finite set.
+Count incidences \\((v,e)\\) with \\(v\\) an endpoint of \\(e\\).  Counting first by
+vertices gives \\(\sum_v d(v)\\).  Every edge has exactly two endpoints, so
+counting by edges gives \\(2|E|\\).  The two counts concern the same finite set.
 #+end_proof
 
 #+begin_corollary
@@ -91,17 +75,17 @@ it contains an even number of odd summands.
 * Subgraphs and isomorphism
 
 #+begin_definition
-A graph $H$ is a subgraph of $G$ if $V(H)\subseteq V(G)$ and
-$E(H)\subseteq E(G)$.  For $S\subseteq V(G)$, the induced subgraph
-$G[S]$ has vertex set $S$ and contains every edge of $G$ whose two endpoints
-belong to $S$.
+A graph \\(H\\) is a subgraph of \\(G\\) if \\(V(H)\subseteq V(G)\\) and
+\\(E(H)\subseteq E(G)\\).  For \\(S\subseteq V(G)\\), the induced subgraph
+\\(G[S]\\) has vertex set \\(S\\) and contains every edge of \\(G\\) whose two endpoints
+belong to \\(S\\).
 #+end_definition
 
 #+begin_definition
-Two graphs $G$ and $H$ are isomorphic if there is a bijection
-$\varphi:V(G)\to V(H)$ such that
-$uv\in E(G)$ if and only if
-$\varphi(u)\varphi(v)\in E(H)$.
+Two graphs \\(G\\) and \\(H\\) are isomorphic if there is a bijection
+\\(\varphi:V(G)\to V(H)\\) such that
+\\(uv\in E(G)\\) if and only if
+\\(\varphi(u)\varphi(v)\in E(H)\\).
 #+end_definition
 
 An isomorphism preserves graph properties expressible purely in terms of
@@ -109,17 +93,17 @@ incidence: degrees, numbers of vertices and edges, connectedness, distances,
 and cycles.  A drawing may look different while representing the same graph.
 
 #+begin_example
-The cycle $C_4$ and the complete bipartite graph $K_{2,2}$ are isomorphic.
-The cycle $C_5$ and the complete graph $K_5$ are not: their degree sequences
+The cycle \\(C_4\\) and the complete bipartite graph \\(K_{2,2}\\) are isomorphic.
+The cycle \\(C_5\\) and the complete graph \\(K_5\\) are not: their degree sequences
 are different.
 #+end_example
 
 * Walks, paths, and cycles
 
-A walk is a sequence $v_0,e_1,v_1,\ldots,e_k,v_k$ in which edge $e_i$ joins
-$v_{i-1}$ to $v_i$.  Its length is $k$.  A trail is a walk with no repeated
+A walk is a sequence \\(v_0,e_1,v_1,\ldots,e_k,v_k\\) in which edge \\(e_i\\) joins
+\\(v_{i-1}\\) to \\(v_i\\).  Its length is \\(k\\).  A trail is a walk with no repeated
 edge.  A path is a walk with no repeated vertex.  A closed walk has
-$v_0=v_k$.  A cycle is a closed walk of length at least three whose vertices,
+\\(v_0=v_k\\).  A cycle is a closed walk of length at least three whose vertices,
 apart from the repeated initial/final vertex, are distinct.
 
 A graph is connected if every pair of vertices is joined by a path.  The
@@ -127,7 +111,7 @@ connected components are its maximal connected subgraphs.
 
 #+begin_definition
 A graph is bipartite if its vertex set can be partitioned into two sets
-$X$ and $Y$ so that every edge has one endpoint in $X$ and one in $Y$.
+\\(X\\) and \\(Y\\) so that every edge has one endpoint in \\(X\\) and one in \\(Y\\).
 #+end_definition
 
 #+begin_theorem
@@ -140,9 +124,9 @@ Returning to the starting part therefore requires an even number of steps,
 so no odd cycle exists.
 
 Conversely, suppose a graph has no odd cycle.  Work in one connected
-component and choose a root $r$.  Put each vertex into $X$ or $Y$ according
-as its distance from $r$ is even or odd.  If an edge joined two vertices
-whose distances had the same parity, shortest paths from $r$ to those
+component and choose a root \\(r\\).  Put each vertex into \\(X\\) or \\(Y\\) according
+as its distance from \\(r\\) is even or odd.  If an edge joined two vertices
+whose distances had the same parity, shortest paths from \\(r\\) to those
 vertices, together with that edge, would contain an odd closed walk and
 hence an odd cycle.  This contradicts the hypothesis.  Thus every edge
 joins opposite parts.  Apply the construction to each component.
@@ -167,14 +151,14 @@ print("connected:", nx.is_connected(G))
 print("bipartite:", nx.is_bipartite(G))
 #+end_src
 
-The output reports five edges and degree sequence $(3,2,3,2)$ (in vertex
-order $1,2,3,4$).  The graph is connected but not bipartite because it
-contains the triangle $1,2,3$.
+The output reports five edges and degree sequence \\((3,2,3,2)\\) (in vertex
+order \\(1,2,3,4\\)).  The graph is connected but not bipartite because it
+contains the triangle \\(1,2,3\\).
 
 * Exercises
 
-1. Prove that the number of edges in a $d$-regular graph of order $n$ is
-   $nd/2$.  What divisibility condition follows?
+1. Prove that the number of edges in a \\(d\\)-regular graph of order \\(n\\) is
+   \\(nd/2\\).  What divisibility condition follows?
 2. Show that every tree with at least two vertices has at least two leaves.
 3. Give two nonisomorphic graphs with the same number of vertices, edges,
    and degree sequence.
