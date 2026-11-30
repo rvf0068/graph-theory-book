@@ -149,6 +149,10 @@ multiplicity argument in the theorem is independent of numerical software.
 \end{center}
 #+end_export
 
+* Further directions in spectral graph theory
+
+The adjacency spectrum raises questions beyond the classification of Moore graphs. Koval and Kwan (2024) prove that there are exponentially many graphs determined up to isomorphism by their adjacency spectrum, a step toward the conjecture that almost all graphs are spectrally determined. Byrne, Desai, and Tait (2026) establish a general theorem relating ordinary extremal graphs to graphs maximizing spectral radius under forbidden-subgraph constraints. These papers are advanced reading rather than prerequisites for the Hoffman--Singleton argument \citep{KovalKwan2024,ByrneDesaiTait2026}.
+
 * Exercises
 
 1. Prove that the adjacency matrix of a $k$-regular graph has eigenvalue
