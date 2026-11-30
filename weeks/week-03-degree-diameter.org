@@ -14,7 +14,7 @@ This is the degree--diameter problem.  We first derive a universal upper bound b
 #+begin_theorem
 Let \(G\) be a graph of maximum degree at most \(\Delta\geq 2\) and diameter at most \(D\).  Then
 \[
-|V(G)|\leq 1+\Delta\sum_{i=0}^{D-1}(\Delta-1)^i.
+\lvert V(G)\rvert\leq 1+\Delta\sum_{i=0}^{D-1}(\Delta-1)^i.
 \]
 #+end_theorem
 
@@ -23,7 +23,7 @@ Fix a vertex \(v\).  There is one vertex at distance zero.  There are at most \(
 
 For \(i\geq 1\), each vertex at distance \(i\) has at least one neighbor on a shortest path back toward \(v\).  It therefore has at most \(\Delta-1\) neighbors that can be new vertices at distance \(i+1\).  Hence the number of vertices at distance \(i+1\) is at most \((\Delta-1)\) times the number at distance \(i\).  Inductively,
 \[
-|L_0(v)|=1,\qquad |L_i(v)|\leq
+\lvert L_0(v)\rvert=1,\qquad \lvert L_i(v)\rvert\leq
 \Delta(\Delta-1)^{i-1}\quad (i\geq 1).
 \]
 Every vertex lies in one of the layers \(L_0(v),\ldots,L_D(v)\), so summing these bounds gives the result.
@@ -62,7 +62,7 @@ The picture represents the beginning of the breadth-first tree for a 3-regular g
 
 For diameter two and degree \(k\), the Moore bound is particularly simple:
 \[
-|V(G)|\leq 1+k+k(k-1)=k^2+1.
+\lvert V(G)\rvert\leq 1+k+k(k-1)=k^2+1.
 \]
 A graph attaining this bound has \(k^2+1\) vertices.
 
