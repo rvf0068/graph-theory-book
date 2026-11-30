@@ -45,6 +45,10 @@ print("average degree:", sum(dict(G.degree()).values()) / n)
 One outcome is not the expectation; repeating the experiment illustrates
 the variation between samples.
 
+* Recent directions: canonical colourings
+
+A modern refinement of Ramsey theory asks not only for monochromatic subgraphs, but also for canonical colour patterns such as rainbow or vertex-ordered patterns. Kam\v{c}ev and Schacht (2025) study canonical colourings in binomial random graphs and determine threshold behaviour for canonical clique patterns under arbitrary edge-colourings. This is an example of how probabilistic graph theory combines random structures with Ramsey-type guarantees \citep{KamcevSchacht2025}.
+
 * Exercises
 
 1. Derive the expected number of edges in $G(n,p)$.
