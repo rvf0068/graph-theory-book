@@ -46,22 +46,22 @@ algebra examples also use NumPy.
 
 * Chapters
 
-#+include: "weeks/week-01-foundations.org" :only-contents t
-#+include: "weeks/week-02-distance-and-trees.org" :only-contents t
-#+include: "weeks/week-03-degree-diameter.org" :only-contents t
-#+include: "weeks/week-04-moore-graphs.org" :only-contents t
-#+include: "weeks/week-05-extremal-graphs.org" :only-contents t
-#+include: "weeks/week-06-cayley-graphs.org" :only-contents t
-#+include: "weeks/week-07-groups-and-graphs.org" :only-contents t
-#+include: "weeks/week-08-random-graphs.org" :only-contents t
-#+include: "weeks/week-09-ramsey-theory.org" :only-contents t
-#+include: "weeks/week-10-matchings.org" :only-contents t
-#+include: "weeks/week-11-hall-theorem.org" :only-contents t
-#+include: "weeks/week-12-optimization.org" :only-contents t
-#+include: "weeks/week-13-graphs-and-homotopy.org" :only-contents t
-#+include: "weeks/week-14-simplicial-complexes.org" :only-contents t
-#+include: "weeks/week-15-euler-characteristic.org" :only-contents t
-#+include: "weeks/week-16-projects-and-perspectives.org" :only-contents t
+#+include: "weeks/week-01-foundations.org" :lines "5-"
+#+include: "weeks/week-02-distance-and-trees.org" :lines "5-"
+#+include: "weeks/week-03-degree-diameter.org" :lines "5-"
+#+include: "weeks/week-04-moore-graphs.org" :lines "5-"
+#+include: "weeks/week-05-extremal-graphs.org" :lines "5-"
+#+include: "weeks/week-06-cayley-graphs.org" :lines "5-"
+#+include: "weeks/week-07-groups-and-graphs.org" :lines "5-"
+#+include: "weeks/week-08-random-graphs.org" :lines "5-"
+#+include: "weeks/week-09-ramsey-theory.org" :lines "5-"
+#+include: "weeks/week-10-matchings.org" :lines "5-"
+#+include: "weeks/week-11-hall-theorem.org" :lines "5-"
+#+include: "weeks/week-12-optimization.org" :lines "5-"
+#+include: "weeks/week-13-graphs-and-homotopy.org" :lines "5-"
+#+include: "weeks/week-14-simplicial-complexes.org" :lines "5-"
+#+include: "weeks/week-15-euler-characteristic.org" :lines "5-"
+#+include: "weeks/week-16-projects-and-perspectives.org" :lines "5-"
 
 * Bibliography
 
