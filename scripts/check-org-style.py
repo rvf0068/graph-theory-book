@@ -69,7 +69,7 @@ def check(path: Path) -> list[str]:
                 mode = None
             continue
 
-        if mode in {"comment", "verbatim"}:
+        if mode in {"comment", "verbatim", "example"}:
             if RAW_END.match(stripped):
                 mode = None
             continue
