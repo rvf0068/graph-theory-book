@@ -57,6 +57,10 @@ print("diameter:", nx.diameter(G))
 print("isomorphic to C8:", nx.is_isomorphic(G, nx.cycle_graph(8)))
 #+end_src
 
+* A recent computational direction
+
+The Cayley-graph construction is also a practical way to enumerate highly symmetric graphs. Evans and Potočnik (2026) describe methods for enumerating Cayley sets up to group automorphisms and give censuses of cubic and quartic Cayley graphs up to specified orders. This provides a modern example of the interaction between group theory, graph isomorphism, and computational enumeration \citep{EvansPotocnik2026}.
+
 * Exercises
 
 1. Prove that a Cayley graph is regular.
