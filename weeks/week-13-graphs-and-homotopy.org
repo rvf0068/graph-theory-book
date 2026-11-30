@@ -5,13 +5,13 @@
 
 * From combinatorics to topology
 
-A graph can be viewed as a topological space by replacing every vertex with a point and every edge with a copy of the interval \\([0,1]\\), identifying the endpoints with the corresponding vertices.  This geometric realization allows us to ask topological questions about a graph.
+A graph can be viewed as a topological space by replacing every vertex with a point and every edge with a copy of the interval \([0,1]\), identifying the endpoints with the corresponding vertices.  This geometric realization allows us to ask topological questions about a graph.
 
 * Trees are contractible
 
 A tree can continuously be contracted to any chosen vertex.  One way to see this combinatorially is to delete leaves one at a time.  Each leaf edge is a dangling interval and can be contracted onto its other endpoint. Eventually only one vertex remains.
 
-A connected graph with cycles is homotopy equivalent to a wedge of circles, one for each independent cycle.  More precisely, if \\(G\\) is connected and has \\(m\\) edges and \\(n\\) vertices, then
+A connected graph with cycles is homotopy equivalent to a wedge of circles, one for each independent cycle.  More precisely, if \(G\) is connected and has \(m\) edges and \(n\) vertices, then
 \[
 G\simeq \bigvee^{m-n+1} S^1.
 \]
@@ -19,26 +19,26 @@ To see the structure, choose a spanning tree and contract it to a point. Every e
 
 * Cycle space and cycle rank
 
-Fix a field \\(\mathbb{F}_2\\).  Regard an edge set as a vector over \\(\mathbb{F}_2\\), with addition given by symmetric difference.  An edge set is a cycle-space element if every vertex has even degree in the selected subgraph.
+Fix a field \(\mathbb{F}_2\).  Regard an edge set as a vector over \(\mathbb{F}_2\), with addition given by symmetric difference.  An edge set is a cycle-space element if every vertex has even degree in the selected subgraph.
 
 #+begin_theorem
-If \\(G\\) has \\(n\\) vertices, \\(m\\) edges, and \\(c\\) connected components, then the dimension of its cycle space over \\(\mathbb{F}_2\\) is
+If \(G\) has \(n\) vertices, \(m\) edges, and \(c\) connected components, then the dimension of its cycle space over \(\mathbb{F}_2\) is
 \[
 \beta_1(G)=m-n+c.
 \]
 #+end_theorem
 
 #+begin_proof
-Choose a spanning forest \\(T\\) of \\(G\\).  It has \\(n-c\\) edges.  For each edge \\(e\\) outside \\(T\\), the unique path in \\(T\\) joining the endpoints of \\(e\\), together with \\(e\\), forms a fundamental cycle.  There are \\(m-(n-c)=m-n+c\\) such cycles.
+Choose a spanning forest \(T\) of \(G\).  It has \(n-c\) edges.  For each edge \(e\) outside \(T\), the unique path in \(T\) joining the endpoints of \(e\), together with \(e\), forms a fundamental cycle.  There are \(m-(n-c)=m-n+c\) such cycles.
 
-They are linearly independent over \\(\mathbb{F}_2\\): each fundamental cycle contains its own non-tree edge and no other fundamental cycle contains that edge.  They also span the cycle space: given an even-degree edge set, add the fundamental cycle corresponding to each of its non-tree edges. The result has no non-tree edge and is an even-degree subgraph of a forest. Such a subgraph must be empty, since any nonempty forest has a leaf of degree one.  Thus the original edge set is a sum of fundamental cycles.
+They are linearly independent over \(\mathbb{F}_2\): each fundamental cycle contains its own non-tree edge and no other fundamental cycle contains that edge.  They also span the cycle space: given an even-degree edge set, add the fundamental cycle corresponding to each of its non-tree edges. The result has no non-tree edge and is an even-degree subgraph of a forest. Such a subgraph must be empty, since any nonempty forest has a leaf of degree one.  Thus the original edge set is a sum of fundamental cycles.
 #+end_proof
 
-For a connected graph, \\(c=1\\), so \\(\beta_1=m-n+1\\).  The number is also the number of circles in the graph's homotopy type.
+For a connected graph, \(c=1\), so \(\beta_1=m-n+1\).  The number is also the number of circles in the graph's homotopy type.
 
 * Example
 
-The cycle \\(C_5\\) has \\(m=n=5\\), so \\(\beta_1=1\\) and its realization is a circle.  A tree on \\(n\\) vertices has \\(m=n-1\\) and \\(\beta_1=0\\); its realization is contractible.
+The cycle \(C_5\) has \(m=n=5\), so \(\beta_1=1\) and its realization is a circle.  A tree on \(n\) vertices has \(m=n-1\) and \(\beta_1=0\); its realization is contractible.
 
 * Python: compute the cycle rank
 
