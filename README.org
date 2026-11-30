@@ -1,0 +1,47 @@
+#+title: Graph Theory: Structures, Problems, and Connections
+#+author: Course notes for third-year mathematics students
+#+language: en
+#+options: toc:2 num:t
+
+* Graph Theory: Structures, Problems, and Connections
+
+This repository contains an evolving undergraduate textbook for a third-year
+graph theory course.  The course emphasizes connections with linear algebra,
+group theory, probability, combinatorial optimization, and combinatorial
+topology.
+
+The book is written in Emacs Org mode.  Each week is a self-contained source
+file that can be exported independently.  The master file =index.org= includes
+the weekly sources in order and provides a route to exporting the complete book.
+
+* Status
+
+The repository infrastructure and chapter plan are being established first.
+Chapters will be developed and checked incrementally.  Mathematical proofs,
+bibliographic details, TikZ figures, and Python examples are intended to be
+reviewed as part of that process.
+
+* Contents
+
+See [[file:index.org][the master index]] for the course contents and export instructions.
+
+* Requirements
+
+- GNU Emacs with Org mode.
+- A working LaTeX installation for PDF export.
+- PGF/TikZ for diagrams.
+- BibTeX or Biber, according to the local Org/LaTeX setup.
+- Python 3 and NetworkX for the optional computational examples.
+
+* Python examples
+
+Python is used as an illustrative tool, not as a substitute for proofs.
+Examples will favor short scripts using NetworkX and standard Python data
+structures.  The mathematical statements and proofs will remain readable
+without running code.
+
+* Contributing and corrections
+
+Please report mathematical errors, typos, broken references, or export problems
+through GitHub issues.  The text is a work in progress and should not yet be
+treated as a finalized textbook.
