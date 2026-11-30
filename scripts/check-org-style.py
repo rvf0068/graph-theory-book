@@ -91,6 +91,12 @@ def check(path: Path) -> list[str]:
         report_math(number, line)
 
         if display_math:
+            if stripped.startswith("|"):
+                errors.append(
+                    f"{path.relative_to(ROOT)}:{number}: "
+                    "a display-math line beginning with '|' is parsed as an Org table; "
+                    "use \\lvert and \\rvert for absolute values"
+                )
             if r"\]" in stripped:
                 display_math = False
             previous_prose_line = None
