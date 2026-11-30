@@ -5,35 +5,23 @@
 
 * Extremal questions
 
-The degree--diameter problem asks for the largest order of a graph under
-constraints on maximum degree and diameter.  A graph close to the Moore
-bound is close to extremal for these parameters.  Extremal graph theory
-studies the largest or smallest possible value of a graph parameter under
-specified restrictions; see \citep{BondyMurty2008,Diestel2017}.
+The degree--diameter problem asks for the largest order of a graph under constraints on maximum degree and diameter.  A graph close to the Moore bound is close to extremal for these parameters.  Extremal graph theory studies the largest or smallest possible value of a graph parameter under specified restrictions; see \citep{BondyMurty2008,Diestel2017}.
 
 * Defect
 
-For parameters $(\Delta,D)$, define the defect of a graph $G$ by
+For parameters \\((\Delta,D)\\), define the defect of a graph \\(G\\) by
 \[
 \operatorname{def}(G)=M(\Delta,D)-|V(G)|.
 \]
-The defect measures the gap between the Moore bound and the actual order.
-A graph of defect zero is a Moore graph.  A graph of defect one misses the
-bound by exactly one vertex.
+The defect measures the gap between the Moore bound and the actual order. A graph of defect zero is a Moore graph.  A graph of defect one misses the bound by exactly one vertex.
 
-#+begin_example
-For a cubic graph of diameter two, the Moore bound is 10.  The Petersen
-graph has order 10 and defect zero.  A cubic graph of diameter two on
-9 vertices would have defect one.
-#+end_example
+#+begin_quote
+For a cubic graph of diameter two, the Moore bound is 10.  The Petersen graph has order 10 and defect zero.  A cubic graph of diameter two on 9 vertices would have defect one.
+#+end_quote
 
 * A counting strategy
 
-A standard extremal strategy is to count a set in two ways.  In degree and
-diameter problems, distance layers provide an upper bound.  In girth
-problems, neighborhoods and short-cycle restrictions limit how vertices
-can be arranged.  In both cases, equality conditions are often more
-informative than the inequality itself.
+A standard extremal strategy is to count a set in two ways.  In degree and diameter problems, distance layers provide an upper bound.  In girth problems, neighborhoods and short-cycle restrictions limit how vertices can be arranged.  In both cases, equality conditions are often more informative than the inequality itself.
 
 * Python experiment
 
