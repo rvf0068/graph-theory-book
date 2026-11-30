@@ -62,6 +62,10 @@ vertices or edges.
 A simplicial complex can be specified by its facets (maximal faces), since
 all subsets of facets are then included automatically.
 
+* Recent examples of combinatorial topology
+
+A useful family of examples comes from *matching complexes*: the simplicial complex whose vertices are the edges of a graph and whose faces are matchings. Mondal, Mukherjee, and Saha (2024) use discrete Morse theory to study the topology of matching complexes of complete graphs. Another graph-related complex is the complex of disconnected graphs; Mondal and Pramanik (2025) revisit its discrete Morse analysis and clarify the verification of a discrete gradient vector field. Both examples show how graph-theoretic data naturally generate higher-dimensional simplicial complexes \citep{MondalMukherjeeSaha2024,MondalPramanik2025}.
+
 * Exercises
 
 1. List all faces of the simplex on vertices \\(\{1,2,3\}\\).
