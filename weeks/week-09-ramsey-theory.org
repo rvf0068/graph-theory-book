@@ -5,38 +5,38 @@
 
 * Ramsey's question
 
-How large must a graph be to guarantee either a clique of order \\(r\\) or an independent set of order \\(s\\)?  The Ramsey number \\(R(r,s)\\) is the smallest integer \\(n\\) such that every graph on \\(n\\) vertices contains one of these two configurations.
+How large must a graph be to guarantee either a clique of order \(r\) or an independent set of order \(s\)?  The Ramsey number \(R(r,s)\) is the smallest integer \(n\) such that every graph on \(n\) vertices contains one of these two configurations.
 
 A clique is a set of pairwise adjacent vertices.  An independent set is a set of pairwise nonadjacent vertices.
 
 * A first recurrence
 
 #+begin_theorem
-For integers \\(r,s\geq2\\),
+For integers \(r,s\geq2\),
 \[
 R(r,s)\leq R(r-1,s)+R(r,s-1).
 \]
 #+end_theorem
 
 #+begin_proof
-Let \\(n=R(r-1,s)+R(r,s-1)\\) and choose a vertex \\(v\\) in an \\(n\\)-vertex graph. Among the other vertices, either at least \\(R(r-1,s)\\) are adjacent to \\(v\\), or at least \\(R(r,s-1)\\) are nonadjacent to \\(v\\).
+Let \(n=R(r-1,s)+R(r,s-1)\) and choose a vertex \(v\) in an \(n\)-vertex graph. Among the other vertices, either at least \(R(r-1,s)\) are adjacent to \(v\), or at least \(R(r,s-1)\) are nonadjacent to \(v\).
 
-In the first case, the induced graph on the neighbors of \\(v\\) contains either a clique of order \\(r-1\\) or an independent set of order \\(s\\).  The former extends with \\(v\\) to a clique of order \\(r\\); the latter is already sufficient.  The second case is analogous, using the nonneighbors of \\(v\\).  Therefore every graph on \\(n\\) vertices has the required configuration.
+In the first case, the induced graph on the neighbors of \(v\) contains either a clique of order \(r-1\) or an independent set of order \(s\).  The former extends with \(v\) to a clique of order \(r\); the latter is already sufficient.  The second case is analogous, using the nonneighbors of \(v\).  Therefore every graph on \(n\) vertices has the required configuration.
 #+end_proof
 
 * A probabilistic lower bound for \(R(k,k)\)
 
-Choose \\(G\\) uniformly from all graphs on \\(n\\) labelled vertices, equivalently choose each edge independently with probability \\(1/2\\).  Let \\(X\\) count the \\(k\\)-cliques and the independent \\(k\\)-sets.
+Choose \(G\) uniformly from all graphs on \(n\) labelled vertices, equivalently choose each edge independently with probability \(1/2\).  Let \(X\) count the \(k\)-cliques and the independent \(k\)-sets.
 
-For each \\(k\\)-subset, the probability of being a clique is \\(2^{-\binom{k}{2}}\\), and the same probability applies to being independent. Thus
+For each \(k\)-subset, the probability of being a clique is \(2^{-\binom{k}{2}}\), and the same probability applies to being independent. Thus
 \[
 \mathbb{E}[X] =2\binom{n}{k}2^{-\binom{k}{2}}.
 \]
-If this expectation is less than one, some graph has \\(X=0\\).  Consequently
+If this expectation is less than one, some graph has \(X=0\).  Consequently
 \[
 R(k,k)>n
 \]
-for every integer \\(n\\) satisfying the displayed inequality.  This is a basic example of a probabilistic existence proof; it is not necessary to exhibit the graph explicitly.
+for every integer \(n\) satisfying the displayed inequality.  This is a basic example of a probabilistic existence proof; it is not necessary to exhibit the graph explicitly.
 
 The classical probabilistic method in Ramsey theory goes back to Erdős \citep{Erdos1947}; see \citep{Bollobas1998} for a systematic treatment.
 
