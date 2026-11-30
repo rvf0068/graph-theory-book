@@ -86,7 +86,7 @@ all subsets of facets are then included automatically.
    to be included.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
