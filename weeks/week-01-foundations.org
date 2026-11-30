@@ -82,24 +82,17 @@ An isomorphism preserves graph properties expressible purely in terms of inciden
 
 #+begin_quote
 The cycle \\(C_4\\) and the complete bipartite graph \\(K_{2,2}\\) are isomorphic.
-The cycle \\(C_5\\) and the complete graph \\(K_5\\) are not: their degree sequences
-are different.
+The cycle \\(C_5\\) and the complete graph \\(K_5\\) are not: their degree sequences are different.
 #+end_example
 
 * Walks, paths, and cycles
 
-A walk is a sequence \\(v_0,e_1,v_1,\ldots,e_k,v_k\\) in which edge \\(e_i\\) joins
-\\(v_{i-1}\\) to \\(v_i\\).  Its length is \\(k\\).  A trail is a walk with no repeated
-edge.  A path is a walk with no repeated vertex.  A closed walk has
-\\(v_0=v_k\\).  A cycle is a closed walk of length at least three whose vertices,
-apart from the repeated initial/final vertex, are distinct.
+A walk is a sequence \\(v_0,e_1,v_1,\ldots,e_k,v_k\\) in which edge \\(e_i\\) joins \\(v_{i-1}\\) to \\(v_i\\).  Its length is \\(k\\).  A trail is a walk with no repeated edge.  A path is a walk with no repeated vertex.  A closed walk has \\(v_0=v_k\\).  A cycle is a closed walk of length at least three whose vertices, apart from the repeated initial/final vertex, are distinct.
 
-A graph is connected if every pair of vertices is joined by a path.  The
-connected components are its maximal connected subgraphs.
+A graph is connected if every pair of vertices is joined by a path.  The connected components are its maximal connected subgraphs.
 
 #+begin_definition
-A graph is bipartite if its vertex set can be partitioned into two sets
-\\(X\\) and \\(Y\\) so that every edge has one endpoint in \\(X\\) and one in \\(Y\\).
+A graph is bipartite if its vertex set can be partitioned into two sets \\(X\\) and \\(Y\\) so that every edge has one endpoint in \\(X\\) and one in \\(Y\\).
 #+end_definition
 
 #+begin_theorem
@@ -107,24 +100,14 @@ A graph is bipartite if and only if it contains no odd cycle.
 #+end_theorem
 
 #+begin_proof
-If a graph is bipartite, every walk alternates between the two parts.
-Returning to the starting part therefore requires an even number of steps,
-so no odd cycle exists.
+If a graph is bipartite, every walk alternates between the two parts. Returning to the starting part therefore requires an even number of steps, so no odd cycle exists.
 
-Conversely, suppose a graph has no odd cycle.  Work in one connected
-component and choose a root \\(r\\).  Put each vertex into \\(X\\) or \\(Y\\) according
-as its distance from \\(r\\) is even or odd.  If an edge joined two vertices
-whose distances had the same parity, shortest paths from \\(r\\) to those
-vertices, together with that edge, would contain an odd closed walk and
-hence an odd cycle.  This contradicts the hypothesis.  Thus every edge
-joins opposite parts.  Apply the construction to each component.
+Conversely, suppose a graph has no odd cycle.  Work in one connected component and choose a root \\(r\\).  Put each vertex into \\(X\\) or \\(Y\\) according as its distance from \\(r\\) is even or odd.  If an edge joined two vertices whose distances had the same parity, shortest paths from \\(r\\) to those vertices, together with that edge, would contain an odd closed walk and hence an odd cycle.  This contradicts the hypothesis.  Thus every edge joins opposite parts.  Apply the construction to each component.
 #+end_proof
 
 * A first Python laboratory
 
-The NetworkX package is useful for constructing examples and checking
-small cases.  It is not a proof assistant: a computation can suggest a
-pattern, but a theorem requires a mathematical argument.
+The NetworkX package is useful for constructing examples and checking small cases.  It is not a proof assistant: a computation can suggest a pattern, but a theorem requires a mathematical argument.
 
 #+begin_src python :results output :exports both
 import networkx as nx
@@ -139,22 +122,16 @@ print("connected:", nx.is_connected(G))
 print("bipartite:", nx.is_bipartite(G))
 #+end_src
 
-The output reports five edges and degree sequence \\((3,2,3,2)\\) (in vertex
-order \\(1,2,3,4\\)).  The graph is connected but not bipartite because it
-contains the triangle \\(1,2,3\\).
+The output reports five edges and degree sequence \\((3,2,3,2)\\) (in vertex order \\(1,2,3,4\\)).  The graph is connected but not bipartite because it contains the triangle \\(1,2,3\\).
 
 * Exercises
 
-1. Prove that the number of edges in a \\(d\\)-regular graph of order \\(n\\) is
-   \\(nd/2\\).  What divisibility condition follows?
+1. Prove that the number of edges in a \\(d\\)-regular graph of order \\(n\\) is \\(nd/2\\).  What divisibility condition follows?
 2. Show that every tree with at least two vertices has at least two leaves.
-3. Give two nonisomorphic graphs with the same number of vertices, edges,
-   and degree sequence.
+3. Give two nonisomorphic graphs with the same number of vertices, edges, and degree sequence.
 4. Prove that every graph with minimum degree at least two contains a cycle.
-5. Write a NetworkX function that checks the handshaking lemma for a finite
-   graph and test it on several examples.
-6. Prove that a graph is bipartite if and only if it admits a proper
-   two-colouring of its vertices.
+5. Write a NetworkX function that checks the handshaking lemma for a finite graph and test it on several examples.
+6. Prove that a graph is bipartite if and only if it admits a proper two-colouring of its vertices.
 
 
 * References :localbib:
