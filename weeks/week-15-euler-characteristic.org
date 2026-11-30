@@ -25,7 +25,7 @@ These values correspond to a point-like contractible space, a circle, a sphere, 
 #+begin_theorem
 If a connected graph is embedded in the sphere (equivalently, in the plane with the unbounded face included), and the embedding is cellular, then
 \[
-|V|-|E|+|F|=2.
+\lvert V\rvert-\lvert E\rvert+\lvert F\rvert=2.
 \]
 #+end_theorem
 
