@@ -9,7 +9,7 @@ The degree--diameter problem asks for the largest order of a graph under constra
 
 * Defect
 
-For parameters \\((\Delta,D)\\), define the defect of a graph \\(G\\) by
+For parameters \((\Delta,D)\), define the defect of a graph \(G\) by
 \[
 \operatorname{def}(G)=M(\Delta,D)-|V(G)|.
 \]
