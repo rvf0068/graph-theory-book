@@ -2,7 +2,6 @@
 # Shared export configuration.  Keep this file limited to Org/LaTeX setup lines.
 #+options: toc:3 num:t H:3 ^:nil
 #+language: en
-#+select_tags: export
 #+exclude_tags: noexport
 #+latex_class: article
 #+latex_class_options: [11pt,oneside]

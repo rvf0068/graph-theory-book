@@ -3,6 +3,7 @@
 #+author: Course notes
 #+date: \today
 #+setupfile: setup.org
+#+exclude_tags: noexport localbib
 #+options: toc:3 num:t
 
 * Preface and how to use this book
