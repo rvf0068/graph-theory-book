@@ -100,7 +100,7 @@ $\beta_1(G)$ circles.  For an introduction to the general language, see
 4. Explain why the cycle rank is independent of the chosen spanning tree.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
