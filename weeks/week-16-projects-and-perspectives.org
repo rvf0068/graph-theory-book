@@ -49,7 +49,7 @@ combinatorics.  The references at the end of this book provide starting
 points for further study.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
