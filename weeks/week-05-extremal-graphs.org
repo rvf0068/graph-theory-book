@@ -50,13 +50,10 @@ Extremal graph theory also studies local covering constraints. Chakraborti, Mada
 
 * Exercises
 
-1. Compute the defect of the 3-dimensional cube with respect to its actual
-   maximum degree and diameter.
+1. Compute the defect of the 3-dimensional cube with respect to its actual maximum degree and diameter.
 2. Prove that a connected graph of maximum degree two is a path or a cycle.
-3. Find examples of graphs that are close to, but do not attain, a Moore
-   bound.
-4. Explain why a defect-zero graph must satisfy every local equality used
-   in the Moore-bound proof.
+3. Find examples of graphs that are close to, but do not attain, a Moore bound.
+4. Explain why a defect-zero graph must satisfy every local equality used in the Moore-bound proof.
 
 
 * References :localbib:
