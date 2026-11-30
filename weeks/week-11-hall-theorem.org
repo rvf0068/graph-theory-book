@@ -16,7 +16,7 @@ For a bipartite graph \(G=(X,Y;E)\) and a subset \(S\subseteq X\), let \(N(S)\su
 #+begin_theorem
 (Hall's Marriage Theorem.) A finite bipartite graph \(G=(X,Y;E)\) has a matching saturating every vertex of \(X\) if and only if
 \[
-|N(S)|\geq |S|\qquad\text{for every }S\subseteq X.
+\lvert N(S)\rvert\geq \lvert S\rvert\qquad\text{for every }S\subseteq X.
 \]
 #+end_theorem
 
@@ -27,7 +27,7 @@ We prove sufficiency by induction on \(|X|\).  The case \(|X|=0\) is trivial.
 
 Suppose first that some nonempty proper subset \(S\subset X\) satisfies \(|N(S)|=|S|\).  The induced bipartite graph on \(S\cup N(S)\) satisfies Hall's condition, so by induction it has a matching saturating \(S\). For the remaining vertices \(X\setminus S\), use the right part \(Y\setminus N(S)\).  For any \(T\subseteq X\setminus S\), Hall's condition for \(S\cup T\) gives
 \[
-|N(S\cup T)|\geq |S|+|T|.
+\lvert N(S\cup T)\rvert\geq \lvert S\rvert+\lvert T\rvert.
 \]
 Since \(|N(S)|=|S|\), at least \(|T|\) vertices of \(N(T)\) lie outside \(N(S)\).  Thus the remaining bipartite graph also satisfies Hall's condition.  Induction gives a matching saturating \(X\setminus S\), and the two matchings combine.
 
