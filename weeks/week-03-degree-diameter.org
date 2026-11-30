@@ -58,10 +58,7 @@ A graph attaining the Moore bound is called a Moore graph (with the relevant deg
 \end{center}
 #+end_export
 
-The picture represents the beginning of the breadth-first tree for a
-3-regular graph: the root has three first neighbors, and each first-layer
-vertex has two possible new neighbors.  In a graph attaining the bound,
-none of these newly counted vertices can coincide.
+The picture represents the beginning of the breadth-first tree for a 3-regular graph: the root has three first neighbors, and each first-layer vertex has two possible new neighbors.  In a graph attaining the bound, none of these newly counted vertices can coincide.
 
 For diameter two and degree \\(k\\), the Moore bound is particularly simple:
 \[
@@ -72,33 +69,22 @@ A graph attaining this bound has \\(k^2+1\\) vertices.
 * The diameter-two case and girth
 
 #+begin_proposition
-A \\(k\\)-regular graph of diameter two has \\(k^2+1\\) vertices if and only if
-every pair of distinct vertices is at distance at most two and every
-vertex has exactly \\(k(k-1)\\) vertices at distance two.  In this equality
-case the graph has no triangles and no 4-cycles.
+A \\(k\\)-regular graph of diameter two has \\(k^2+1\\) vertices if and only if every pair of distinct vertices is at distance at most two and every vertex has exactly \\(k(k-1)\\) vertices at distance two.  In this equality case the graph has no triangles and no 4-cycles.
 #+end_proposition
 
 #+begin_proof
-The first statement records equality in the distance-layer count.  If a
-triangle existed, a neighbor of a fixed vertex would be adjacent to another
-neighbor, and that second-layer vertex would not be new.  If a 4-cycle
-existed, two different first-layer branches from a root would meet at a
-vertex at distance two.  Either event would make one of the layer bounds
-strict.  Thus equality excludes cycles of lengths three and four.
+The first statement records equality in the distance-layer count.  If a triangle existed, a neighbor of a fixed vertex would be adjacent to another neighbor, and that second-layer vertex would not be new.  If a 4-cycle existed, two different first-layer branches from a root would meet at a vertex at distance two.  Either event would make one of the layer bounds strict.  Thus equality excludes cycles of lengths three and four.
 #+end_proof
 
-Consequently a nontrivial Moore graph of diameter two has girth five.
-The known examples are:
+Consequently a nontrivial Moore graph of diameter two has girth five. The known examples are:
 - degree \\(2\\): the pentagon \\(C_5\\);
 - degree \\(3\\): the Petersen graph;
 - degree \\(7\\): the Hoffman--Singleton graph;
-- degree \\(57\\): a hypothetical graph on \\(3250\\) vertices, whose existence
-  remains unresolved.
+- degree \\(57\\): a hypothetical graph on \\(3250\\) vertices, whose existence remains unresolved.
 
 * Small computations
 
-A short program can compute the order of the Moore bound and test whether a
-given graph attains it.
+A short program can compute the order of the Moore bound and test whether a given graph attains it.
 
 #+begin_src python :results output :exports both
 import networkx as nx
@@ -123,16 +109,12 @@ The degree--diameter problem continues to produce new records and constructions.
 
 * Exercises
 
-1. Derive the Moore bound for \\(\Delta=2\\) and explain why a connected graph
-   with maximum degree two is a path or a cycle.
+1. Derive the Moore bound for \\(\Delta=2\\) and explain why a connected graph with maximum degree two is a path or a cycle.
 2. Calculate \\(M(3,3)\\) and \\(M(4,2)\\).
-3. Identify precisely where equality is needed in the proof of the Moore
-   bound.
+3. Identify precisely where equality is needed in the proof of the Moore bound.
 4. Prove that a Moore graph of diameter two has no 3-cycle or 4-cycle.
-5. Explain why the Moore bound is an upper bound even when the maximum
-   degree is not attained at every vertex.
-6. Use NetworkX to compute the degree, diameter, and order of the Petersen
-   graph, and compare the order with the corresponding Moore bound.
+5. Explain why the Moore bound is an upper bound even when the maximum degree is not attained at every vertex.
+6. Use NetworkX to compute the degree, diameter, and order of the Petersen graph, and compare the order with the corresponding Moore bound.
 
 
 * References :localbib:
