@@ -160,7 +160,7 @@ print("girth:", girth)
    search order guarantees shortest-path distances.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
