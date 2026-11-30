@@ -8,7 +8,7 @@ book:
 # Usage: make week N=04
 week:
 	@test -n "$(N)" || (echo "Usage: make week N=01"; exit 2)
-	$(EMACS) --batch --visit=weeks/week-$(N)-*.org --eval "(require 'ox-latex)" --eval "(org-latex-export-to-pdf)"
+	cd weeks && $(EMACS) --batch --visit=week-$(N)-*.org --eval "(require 'ox-latex)" --eval "(org-latex-export-to-pdf)"
 
 clean:
 	find . -type f \( -name '*.aux' -o -name '*.bbl' -o -name '*.blg' -o -name '*.log' -o -name '*.out' -o -name '*.toc' -o -name '*.synctex.gz' \) -delete
