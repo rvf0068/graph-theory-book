@@ -185,7 +185,7 @@ contains the triangle $1,2,3$.
    two-colouring of its vertices.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
