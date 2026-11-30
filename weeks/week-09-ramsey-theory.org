@@ -30,8 +30,7 @@ Choose \\(G\\) uniformly from all graphs on \\(n\\) labelled vertices, equivalen
 
 For each \\(k\\)-subset, the probability of being a clique is \\(2^{-\binom{k}{2}}\\), and the same probability applies to being independent. Thus
 \[
-\mathbb{E}[X]
-=2\binom{n}{k}2^{-\binom{k}{2}}.
+\mathbb{E}[X] =2\binom{n}{k}2^{-\binom{k}{2}}.
 \]
 If this expectation is less than one, some graph has \\(X=0\\).  Consequently
 \[
@@ -60,11 +59,9 @@ Alvarado, Kohayakawa, Morris, and Mota (2026) prove a canonical Ramsey theorem f
 * Exercises
 
 1. Use the recurrence to prove \(R(3,3)\leq6\).
-2. Prove \(R(3,3)=6\) by giving a graph on five vertices with no triangle
-   and no independent triple.
+2. Prove \(R(3,3)=6\) by giving a graph on five vertices with no triangle and no independent triple.
 3. Derive the expectation formula for the number of \(k\)-cliques alone.
-4. Explain why \(\mathbb{E}[X]<1\) implies that at least one graph has no
-   counted bad configurations.
+4. Explain why \(\mathbb{E}[X]<1\) implies that at least one graph has no counted bad configurations.
 5. Compare the probabilistic argument with an explicit construction.
 
 
