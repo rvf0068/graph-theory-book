@@ -67,7 +67,7 @@ for name, G in [("Petersen", nx.petersen_graph()),
    in the Moore-bound proof.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
