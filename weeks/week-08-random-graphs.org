@@ -42,8 +42,7 @@ print("expected edges:", expected_edges)
 print("average degree:", sum(dict(G.degree()).values()) / n)
 #+end_src
 
-One outcome is not the expectation; repeating the experiment illustrates
-the variation between samples.
+One outcome is not the expectation; repeating the experiment illustrates the variation between samples.
 
 * Recent directions: canonical colourings
 
