@@ -68,7 +68,7 @@ course in algebraic topology; see \citep{Hatcher2002,Kozlov2008}.
    with different Euler characteristics.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
