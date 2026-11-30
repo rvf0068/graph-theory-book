@@ -1,0 +1,41 @@
+# -*- mode: org; -*-
+# Shared export configuration.  Keep this file limited to Org/LaTeX setup lines.
+#+options: toc:3 num:t H:3 ^:nil
+#+language: en
+#+select_tags: export
+#+exclude_tags: noexport
+#+latex_class: article
+#+latex_class_options: [11pt,oneside]
+#+latex_header: \usepackage[T1]{fontenc}
+#+latex_header: \usepackage{lmodern}
+#+latex_header: \usepackage{microtype}
+#+latex_header: \usepackage{amsmath,amssymb,amsthm,mathtools}
+#+latex_header: \usepackage{tikz}
+#+latex_header: \usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+#+latex_header: \usepackage{booktabs}
+#+latex_header: \usepackage{enumitem}
+#+latex_header: \usepackage[round,authoryear]{natbib}
+#+latex_header: \usepackage{hyperref}
+#+latex_header: \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+#+latex_header: \numberwithin{equation}{section}
+#+latex_header: \newtheorem{theorem}{Theorem}[section]
+#+latex_header: \newtheorem{proposition}[theorem]{Proposition}
+#+latex_header: \newtheorem{lemma}[theorem]{Lemma}
+#+latex_header: \newtheorem{corollary}[theorem]{Corollary}
+#+latex_header: \theoremstyle{definition}
+#+latex_header: \newtheorem{definition}[theorem]{Definition}
+#+latex_header: \newtheorem{example}[theorem]{Example}
+#+latex_header: \newtheorem{exercise}[theorem]{Exercise}
+#+latex_header: \theoremstyle{remark}
+#+latex_header: \newtheorem{remark}[theorem]{Remark}
+#+latex_header: \newcommand{\V}{\mathrm{V}}
+#+latex_header: \newcommand{\E}{\mathrm{E}}
+#+latex_header: \newcommand{\dist}{\mathrm{dist}}
+#+latex_header: \newcommand{\diam}{\mathrm{diam}}
+#+latex_header: \newcommand{\girth}{\mathrm{girth}}
+#+latex_header: \newcommand{\Aut}{\mathrm{Aut}}
+#+latex_header: \newcommand{\rank}{\mathrm{rank}}
+#+latex_header: \newcommand{\N}{\mathbb{N}}
+#+latex_header: \newcommand{\R}{\mathbb{R}}
+#+latex_header: \newcommand{\F}{\mathbb{F}}
+#+latex_header: \setlist{itemsep=2pt,topsep=4pt}

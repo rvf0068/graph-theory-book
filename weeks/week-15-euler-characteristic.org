@@ -1,0 +1,76 @@
+#+title: Week 15. Euler Characteristic and Topological Invariants
+#+setupfile: ../setup.org
+#+bibliography: ../bibliography.bib
+#+options: toc:3 num:t
+
+* Counting faces with alternating signs
+
+For a finite simplicial complex $K$, let $f_i(K)$ denote the number of
+$i$-dimensional faces.  Its Euler characteristic is
+\[
+\chi(K)=f_0-f_1+f_2-f_3+\cdots.
+\]
+For a graph regarded as a one-dimensional complex,
+$\chi(G)=|V|-|E|$.
+
+* Examples
+
+- A tree on $n$ vertices has $n-1$ edges, so $\chi=1$.
+- A cycle has the same number of vertices and edges, so $\chi=0$.
+- The boundary of a tetrahedron has $4-6+4=2$.
+- The filled tetrahedron has $4-6+4-1=1$.
+
+These values correspond to a point-like contractible space, a circle,
+a sphere, and a ball, respectively.
+
+* Euler's formula for planar graphs
+
+#+begin_theorem
+If a connected graph is embedded in the sphere (equivalently, in the plane
+with the unbounded face included), and the embedding is cellular, then
+\[
+|V|-|E|+|F|=2.
+\]
+#+end_theorem
+
+#+begin_proof
+First suppose the embedded graph is a tree.  Its complement on the sphere
+has one face, and it has $n-1$ edges, so $n-(n-1)+1=2$.
+
+If the graph has a cycle, delete an edge belonging to a cycle.  The graph
+remains connected, while the two faces on the sides of that edge merge
+into one.  Thus both $|E|$ and $|F|$ decrease by one, leaving
+$|V|-|E|+|F|$ unchanged.  Continue until a spanning tree remains.  The
+value is therefore 2 for the original graph.
+#+end_proof
+
+* Betti numbers and Euler characteristic
+
+For a finite simplicial complex, the Euler characteristic can also be
+expressed as the alternating sum of its Betti numbers:
+\[
+\chi(K)=\sum_{i\geq0}(-1)^i\beta_i(K).
+\]
+This formula is a preview of simplicial homology.  In the examples above,
+the circle has $\beta_0=1,\beta_1=1$; the sphere has
+$\beta_0=1,\beta_2=1$; and a contractible ball has $\beta_0=1$ and
+all higher Betti numbers zero.  A detailed development belongs to a
+course in algebraic topology; see \citep{Hatcher2002,Kozlov2008}.
+
+* Exercises
+
+1. Compute the Euler characteristic of the boundary of a triangle, the
+   filled triangle, and the boundary of a tetrahedron.
+2. Prove that adding a $d$-simplex together with a free face changes the
+   alternating face count by zero.
+3. Verify Euler's formula for several planar embeddings.
+4. Explain why the same abstract graph can be the 1-skeleton of complexes
+   with different Euler characteristics.
+
+
+* References
+
+#+begin_export latex
+\bibliographystyle{plainnat}
+\bibliography{../bibliography}
+#+end_export

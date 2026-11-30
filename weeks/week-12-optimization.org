@@ -1,0 +1,85 @@
+#+title: Week 12. Vertex Covers, König's Theorem, and Flows
+#+setupfile: ../setup.org
+#+bibliography: ../bibliography.bib
+#+options: toc:3 num:t
+
+* Vertex covers
+
+A vertex cover of a graph is a set of vertices meeting every edge.  The
+minimum size of a vertex cover is denoted $\tau(G)$.  The maximum size of a
+matching is denoted $\nu(G)$.
+
+For every graph,
+\[
+\nu(G)\leq\tau(G),
+\]
+because each edge in a matching requires a distinct vertex in any vertex
+cover.
+
+* König's theorem
+
+#+begin_theorem
+In every finite bipartite graph, the maximum matching size equals the
+minimum vertex-cover size:
+\[
+\nu(G)=\tau(G).
+\]
+#+end_theorem
+
+A proof can be built from a maximum matching and the vertices reachable
+from unmatched vertices by alternating paths.  This construction produces
+a vertex cover whose size equals the matching size.  The theorem is a
+special case of a broader family of min--max results.
+
+* Network flows
+
+A flow network is a directed graph with a source $s$, a sink $t$, and
+nonnegative capacities on edges.  A flow assigns a value to each edge,
+respects capacity constraints, and satisfies conservation at every
+vertex other than $s$ and $t$.
+
+A cut is a partition $(S,T)$ with $s\in S$ and $t\in T$.  Its capacity is
+the sum of capacities of directed edges from $S$ to $T$.
+
+#+begin_theorem
+(Max-flow min-cut theorem.) The maximum value of a feasible flow equals
+the minimum capacity of an $s$--$t$ cut.
+#+end_theorem
+
+The theorem connects optimization of a numerical function with a
+combinatorial obstruction.  In a bipartite assignment network, unit
+capacities recover matching problems.
+
+* Python demonstration
+
+#+begin_src python :results output :exports both
+import networkx as nx
+
+D = nx.DiGraph()
+D.add_edge("s", "a", capacity=3)
+D.add_edge("s", "b", capacity=2)
+D.add_edge("a", "b", capacity=1)
+D.add_edge("a", "t", capacity=2)
+D.add_edge("b", "t", capacity=3)
+
+value, flow = nx.maximum_flow(D, "s", "t")
+cut_value, partition = nx.minimum_cut(D, "s", "t")
+print("maximum flow:", value)
+print("minimum cut:", cut_value)
+#+end_src
+
+* Exercises
+
+1. Prove $\nu(G)\leq\tau(G)$ for every graph.
+2. Use an alternating-path argument to construct a minimum vertex cover
+   in a bipartite graph.
+3. Translate a matching problem into a unit-capacity flow network.
+4. Find a network in which the minimum cut is not unique.
+
+
+* References
+
+#+begin_export latex
+\bibliographystyle{plainnat}
+\bibliography{../bibliography}
+#+end_export

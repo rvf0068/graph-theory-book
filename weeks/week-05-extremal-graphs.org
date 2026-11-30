@@ -1,0 +1,75 @@
+#+title: Week 5. Beyond the Moore Bound: Extremal Graphs and Defect
+#+setupfile: ../setup.org
+#+bibliography: ../bibliography.bib
+#+options: toc:3 num:t
+
+* Extremal questions
+
+The degree--diameter problem asks for the largest order of a graph under
+constraints on maximum degree and diameter.  A graph close to the Moore
+bound is close to extremal for these parameters.  Extremal graph theory
+studies the largest or smallest possible value of a graph parameter under
+specified restrictions; see \citep{BondyMurty2008,Diestel2017}.
+
+* Defect
+
+For parameters $(\Delta,D)$, define the defect of a graph $G$ by
+\[
+\operatorname{def}(G)=M(\Delta,D)-|V(G)|.
+\]
+The defect measures the gap between the Moore bound and the actual order.
+A graph of defect zero is a Moore graph.  A graph of defect one misses the
+bound by exactly one vertex.
+
+#+begin_example
+For a cubic graph of diameter two, the Moore bound is 10.  The Petersen
+graph has order 10 and defect zero.  A cubic graph of diameter two on
+9 vertices would have defect one.
+#+end_example
+
+* A counting strategy
+
+A standard extremal strategy is to count a set in two ways.  In degree and
+diameter problems, distance layers provide an upper bound.  In girth
+problems, neighborhoods and short-cycle restrictions limit how vertices
+can be arranged.  In both cases, equality conditions are often more
+informative than the inequality itself.
+
+* Python experiment
+
+#+begin_src python :results output :exports both
+import networkx as nx
+
+def moore_bound(delta, D):
+    if delta == 2:
+        return 1 + 2 * D
+    if delta > 2:
+        return 1 + delta * sum((delta - 1)**i for i in range(D))
+    return 2 if delta == 1 and D >= 1 else 1
+
+for name, G in [("Petersen", nx.petersen_graph()),
+                ("cube", nx.hypercube_graph(3))]:
+    delta = max(dict(G.degree()).values())
+    D = nx.diameter(G)
+    bound = moore_bound(delta, D)
+    print(name, "order =", len(G),
+          "bound =", bound, "defect =", bound - len(G))
+#+end_src
+
+* Exercises
+
+1. Compute the defect of the 3-dimensional cube with respect to its actual
+   maximum degree and diameter.
+2. Prove that a connected graph of maximum degree two is a path or a cycle.
+3. Find examples of graphs that are close to, but do not attain, a Moore
+   bound.
+4. Explain why a defect-zero graph must satisfy every local equality used
+   in the Moore-bound proof.
+
+
+* References
+
+#+begin_export latex
+\bibliographystyle{plainnat}
+\bibliography{../bibliography}
+#+end_export

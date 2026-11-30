@@ -1,0 +1,108 @@
+#+title: Week 13. Graphs as Topological Spaces
+#+setupfile: ../setup.org
+#+bibliography: ../bibliography.bib
+#+options: toc:3 num:t
+
+* From combinatorics to topology
+
+A graph can be viewed as a topological space by replacing every vertex with
+a point and every edge with a copy of the interval $[0,1]$, identifying
+the endpoints with the corresponding vertices.  This geometric realization
+allows us to ask topological questions about a graph.
+
+* Trees are contractible
+
+A tree can continuously be contracted to any chosen vertex.  One way to
+see this combinatorially is to delete leaves one at a time.  Each leaf edge
+is a dangling interval and can be contracted onto its other endpoint.
+Eventually only one vertex remains.
+
+A connected graph with cycles is homotopy equivalent to a wedge of circles,
+one for each independent cycle.  More precisely, if $G$ is connected and
+has $m$ edges and $n$ vertices, then
+\[
+G\simeq \bigvee^{m-n+1} S^1.
+\]
+To see the structure, choose a spanning tree and contract it to a point.
+Every edge outside the spanning tree becomes a loop attached at that point.
+
+* Cycle space and cycle rank
+
+Fix a field $\mathbb{F}_2$.  Regard an edge set as a vector over
+$\mathbb{F}_2$, with addition given by symmetric difference.  An edge set is
+a cycle-space element if every vertex has even degree in the selected
+subgraph.
+
+#+begin_theorem
+If $G$ has $n$ vertices, $m$ edges, and $c$ connected components, then
+the dimension of its cycle space over $\mathbb{F}_2$ is
+\[
+\beta_1(G)=m-n+c.
+\]
+#+end_theorem
+
+#+begin_proof
+Choose a spanning forest $T$ of $G$.  It has $n-c$ edges.  For each edge
+$e$ outside $T$, the unique path in $T$ joining the endpoints of $e$,
+together with $e$, forms a fundamental cycle.  There are
+$m-(n-c)=m-n+c$ such cycles.
+
+They are linearly independent over $\mathbb{F}_2$: each fundamental cycle
+contains its own non-tree edge and no other fundamental cycle contains
+that edge.  They also span the cycle space: given an even-degree edge set,
+add the fundamental cycle corresponding to each of its non-tree edges.
+The result has no non-tree edge and is an even-degree subgraph of a forest.
+Such a subgraph must be empty, since any nonempty forest has a leaf of
+degree one.  Thus the original edge set is a sum of fundamental cycles.
+#+end_proof
+
+For a connected graph, $c=1$, so $\beta_1=m-n+1$.  The number is also the
+number of circles in the graph's homotopy type.
+
+* Example
+
+The cycle $C_5$ has $m=n=5$, so $\beta_1=1$ and its realization is a
+circle.  A tree on $n$ vertices has $m=n-1$ and $\beta_1=0$; its realization
+is contractible.
+
+* Python: compute the cycle rank
+
+#+begin_src python :results output :exports both
+import networkx as nx
+
+examples = [
+    ("tree", nx.path_graph(6)),
+    ("cycle", nx.cycle_graph(6)),
+    ("two components", nx.disjoint_union(
+        nx.cycle_graph(4), nx.path_graph(3)))
+]
+for name, G in examples:
+    beta1 = (G.number_of_edges() - G.number_of_nodes()
+             + nx.number_connected_components(G))
+    print(name, "cycle rank =", beta1)
+#+end_src
+
+* Homotopy language
+
+Two topological spaces are homotopy equivalent if each can be continuously
+deformed to the other through maps whose composites are homotopic to the
+identity maps.  For graphs, the spanning-forest argument gives a concrete
+description: a connected graph is homotopy equivalent to a wedge of
+$\beta_1(G)$ circles.  For an introduction to the general language, see
+\citep{Hatcher2002}; for combinatorial methods, see \citep{Kozlov2008}.
+
+* Exercises
+
+1. Compute the cycle rank of a graph with $c$ components using a spanning
+   forest.
+2. Prove that every nonempty forest has a vertex of degree at most one.
+3. Find a basis for the cycle space of a square with one diagonal.
+4. Explain why the cycle rank is independent of the chosen spanning tree.
+
+
+* References
+
+#+begin_export latex
+\bibliographystyle{plainnat}
+\bibliography{../bibliography}
+#+end_export

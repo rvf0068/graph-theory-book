@@ -1,0 +1,74 @@
+#+title: Week 8. Random Graphs and Expectation
+#+setupfile: ../setup.org
+#+bibliography: ../bibliography.bib
+#+options: toc:3 num:t
+
+* Probability enters graph theory
+
+The probabilistic method proves that an object exists by showing that a
+randomly selected object has positive probability of possessing the desired
+property.  Erdős's early use of this method in graph theory is a landmark
+example \citep{Erdos1947}; see also \citep{Bollobas1998}.
+
+* The random graph model
+
+The binomial random graph $G(n,p)$ has vertex set $[n]$, and each of the
+$\binom{n}{2}$ possible edges is included independently with probability
+$p$.
+
+The expected number of edges is
+\[
+\mathbb{E}[|E(G(n,p))|]=p\binom{n}{2}.
+\]
+For a fixed graph $H$ with $v(H)$ vertices and $e(H)$ edges, the expected
+number of labelled copies on chosen vertex sets can be calculated by
+indicator random variables.
+
+* Indicator variables
+
+For each candidate subgraph $H_i$, let $X_i$ be 1 if the candidate occurs
+and 0 otherwise.  Then $X=\sum_i X_i$ counts the occurrences and
+linearity of expectation gives
+\[
+\mathbb{E}[X]=\sum_i\mathbb{E}[X_i],
+\]
+without requiring independence among the $X_i$.
+
+* First-moment principle
+
+If $X$ is a nonnegative integer-valued random variable and
+$\mathbb{E}[X]<1$, then
+$\mathbb{P}(X=0)>0$.  Indeed, if $X\geq1$ always, its expectation would
+be at least 1.  This simple observation is the engine of many existence
+proofs.
+
+* Python experiment
+
+#+begin_src python :results output :exports both
+import networkx as nx
+
+n, p = 30, 0.15
+G = nx.gnp_random_graph(n, p, seed=7)
+expected_edges = p * n * (n - 1) / 2
+print("observed edges:", G.number_of_edges())
+print("expected edges:", expected_edges)
+print("average degree:", sum(dict(G.degree()).values()) / n)
+#+end_src
+
+One outcome is not the expectation; repeating the experiment illustrates
+the variation between samples.
+
+* Exercises
+
+1. Derive the expected number of edges in $G(n,p)$.
+2. For a fixed triangle, compute the probability that all its edges occur.
+3. Let $X$ count triangles in $G(n,p)$.  Derive $\mathbb{E}[X]$.
+4. Explain why linearity of expectation does not require independence.
+
+
+* References
+
+#+begin_export latex
+\bibliographystyle{plainnat}
+\bibliography{../bibliography}
+#+end_export

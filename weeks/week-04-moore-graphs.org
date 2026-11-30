@@ -1,0 +1,225 @@
+#+title: Week 4. Moore Graphs, Adjacency Matrices, and Eigenvalues
+#+setupfile: ../setup.org
+#+bibliography: ../bibliography.bib
+#+options: toc:3 num:t
+
+* From a graph to a matrix
+
+Let $G$ be a graph with vertices $v_1,\ldots,v_n$.  Its adjacency matrix
+$A=A(G)$ is the $n\times n$ matrix whose $(i,j)$-entry is 1 when $v_i$
+and $v_j$ are adjacent and 0 otherwise.  For a simple undirected graph,
+$A$ is symmetric and has zero diagonal.
+
+The powers of the adjacency matrix encode walks.
+
+#+begin_theorem
+For every integer $r\geq 0$, the $(i,j)$-entry of $A^r$ is the number of
+walks of length $r$ from $v_i$ to $v_j$.
+#+end_theorem
+
+#+begin_proof
+For $r=0$, $A^0=I$ records the unique walk of length zero from a vertex
+to itself.  The case $r=1$ is the definition of adjacency.  Suppose the
+statement holds for $r$.  Then
+\[
+(A^{r+1})_{ij}=\sum_{h=1}^n(A^r)_{ih}A_{hj}.
+\]
+For each intermediate vertex $v_h$, the summand counts walks of length
+$r$ from $v_i$ to $v_h$ followed by the edge $v_hv_j$.  Every walk of
+length $r+1$ has a unique penultimate vertex, so the sum counts all such
+walks exactly once.
+#+end_proof
+
+* Strongly regular structure
+
+A strongly regular graph with parameters $(v,k,\lambda,\mu)$ is a
+$k$-regular graph on $v$ vertices such that:
+- every adjacent pair has exactly $\lambda$ common neighbors;
+- every nonadjacent pair has exactly $\mu$ common neighbors.
+
+A Moore graph of diameter two and degree $k$ is strongly regular with
+parameters $(k^2+1,k,0,1)$.  The absence of triangles gives $\lambda=0$.
+Two nonadjacent vertices have distance exactly two, and equality in the
+Moore bound forces a unique common neighbor, giving $\mu=1$.
+
+#+begin_proposition
+If $G$ is a Moore graph of diameter two and degree $k$, with adjacency
+matrix $A$, then
+\[
+A^2=(k-1)I-A+J,
+\]
+where $J$ is the all-ones matrix.
+#+end_proposition
+
+#+begin_proof
+The diagonal entries of $A^2$ are $k$, since every vertex has $k$
+neighbors.  If $i\ne j$ and $v_i,v_j$ are adjacent, they have no common
+neighbors, so $(A^2)_{ij}=0$.  If they are nonadjacent, they have exactly
+one common neighbor, so $(A^2)_{ij}=1$.  The matrix
+$(k-1)I-A+J$ has exactly these entries: diagonal $k$, adjacent
+off-diagonal $0$, and nonadjacent off-diagonal $1$.
+#+end_proof
+
+* The Hoffman--Singleton restriction
+
+We now prove the classical restriction on the possible degree of a
+diameter-two Moore graph.  The original argument is due to Hoffman and
+Singleton \citep{HoffmanSingleton1960}; see also the survey
+\citep{MillerSiran2013}.
+
+#+begin_theorem
+If a Moore graph of diameter two and degree $k$ exists, then
+\[
+k\in\{2,3,7,57\}.
+\]
+#+end_theorem
+
+#+begin_proof
+The case $k=2$ is the 5-cycle, so assume $k>2$.  Let $\mathbf{1}$ be the
+all-ones vector.  Since $G$ is $k$-regular,
+$A\mathbf{1}=k\mathbf{1}$.  Because $A$ is real symmetric, its
+orthogonal complement $\mathbf{1}^{\perp}$ is invariant under $A$.
+
+On this subspace, $J$ acts as zero.  The matrix identity therefore gives
+\[
+A^2+A-(k-1)I=0
+\quad\text{on }\mathbf{1}^{\perp}.
+\]
+Every eigenvalue of $A$ on this subspace is a root of
+$x^2+x-(k-1)=0$, hence is one of
+\[
+r=\frac{-1+t}{2},\qquad
+s=\frac{-1-t}{2},\qquad
+t=\sqrt{4k-3}.
+\]
+Let $f$ and $g$ be the multiplicities of $r$ and $s$, respectively.
+Then
+\[
+f+g=k^2,
+\]
+because the full graph has $k^2+1$ vertices and the eigenvalue $k$
+occurs on the one-dimensional span of $\mathbf{1}$.
+
+The trace of an adjacency matrix is zero.  Thus
+\[
+0=\operatorname{tr}(A)=k+fr+gs
+ =k-\frac{k^2}{2}+\frac{t(f-g)}{2},
+\]
+so
+\[
+t(f-g)=k(k-2).
+\]
+The right-hand side is nonzero because $k>2$.  Since $f-g$ is a nonzero
+integer, this identity implies that $t$ is rational.  But $t$ is the
+square root of the integer $4k-3$, so $t$ is an integer.  Also $t$ is odd,
+since $t^2\equiv1\pmod 4$.
+
+We next show that $t$ divides 15.  From $t^2=4k-3$ we have
+$4k\equiv3\pmod t$, and hence
+$4(k-2)\equiv-5\pmod t$.  Multiplying gives
+\[
+16k(k-2)\equiv-15\pmod t.
+\]
+The trace identity says $t\mid k(k-2)$.  Since $t$ is odd, it is
+coprime to 16, and therefore $t\mid15$.
+
+The positive odd divisors of 15 are $1,3,5,15$.  Substituting into
+$k=(t^2+3)/4$ gives
+\[
+k\in\{1,3,7,57\}.
+\]
+The value $k=1$ cannot occur for a connected graph of diameter two with
+more than two vertices.  Therefore $k=3,7,57$.  Together with the
+separate case $k=2$, the theorem follows.
+#+end_proof
+
+* What is known about the degree-57 case?
+
+If a degree-57 Moore graph exists, it has $57^2+1=3250$ vertices and
+strongly regular parameters $(3250,57,0,1)$.  The eigenvalue argument
+above is a necessary-condition argument; it does not establish that the
+degree-57 graph exists.
+
+The problem remains open.  Recent papers constrain possible constructions
+and automorphisms, but none of the following results proves nonexistence:
+
+- Smith and Montemanni \citep{SmithMontemanni2024} construct and analyze
+  larger candidate subgraphs within a constraint-programming framework.
+- Smith and Montemanni \citep{SmithMontemanniCyclic2026} rule out a
+  construction based on choosing the relevant branch permutations from a
+  cyclic group of derangements.
+- Ishida \citep{Ishida2026} proves that a hypothetical degree-57 Moore
+  graph has no involutory automorphisms; in particular, its automorphism
+  group would have odd order.
+- Wagner \citep{Wagner2026} studies exact-search engineering for the
+  Moore constraints.  The reported computational experiments are not an
+  exhaustive proof for degree 57.
+- Smith and Montemanni \citep{SmithMontemanniGroup2026} rule out a
+  construction using a group of derangements.  This excludes a particular
+  construction strategy, not every possible graph.
+
+These are excellent examples of the distinction between a mathematical
+existence problem, a restriction on a hypothetical object, and the failure
+of a particular construction method.  The survey by Dalfó
+\citep{Dalfo2019} gives useful background on the missing Moore graph.
+
+* A numerical check with Python
+
+The Petersen graph is the degree-3 Moore graph.  Its adjacency matrix has
+eigenvalues $3$, $1$ (multiplicity 5), and $-2$ (multiplicity 4).
+
+#+begin_src python :results output :exports both
+import networkx as nx
+import numpy as np
+
+G = nx.petersen_graph()
+A = nx.to_numpy_array(G, dtype=int)
+eigenvalues = np.linalg.eigvalsh(A)
+
+print("order:", G.number_of_nodes())
+print("regular degree:", set(dict(G.degree()).values()))
+print("diameter:", nx.diameter(G))
+print("eigenvalues (rounded):", np.rint(eigenvalues).astype(int))
+#+end_src
+
+The computation is a useful check on the spectral statement, but the
+multiplicity argument in the theorem is independent of numerical software.
+
+#+begin_export latex
+\begin{center}
+\begin{tikzpicture}[scale=1.2, every node/.style={circle,draw,inner sep=2pt,font=\small}]
+\foreach \i/\a in {0/90,1/18,2/-54,3/-126,4/162}
+ {\node (o\i) at (\a:1.45) {\i};}
+\foreach \i in {0,1,2,3,4}
+ {\pgfmathtruncatemacro{\j}{mod(\i+1,5)}
+  \draw (o\i)--(o\j);}
+\foreach \i/\a in {0/90,1/18,2/-54,3/-126,4/162}
+ {\node (i\i) at (\a:0.72) {$\i'$};}
+\foreach \i in {0,1,2,3,4}
+ {\pgfmathtruncatemacro{\j}{mod(\i+2,5)}
+  \draw (i\i)--(i\j);
+  \draw (o\i)--(i\i);}
+\end{tikzpicture}
+\end{center}
+#+end_export
+
+* Exercises
+
+1. Prove that the adjacency matrix of a $k$-regular graph has eigenvalue
+   $k$ with eigenvector $\mathbf{1}$.
+2. Show that the eigenvalues of a real symmetric matrix are real.
+3. Derive the adjacency-matrix identity for a strongly regular graph with
+   general parameters $(v,k,\lambda,\mu)$.
+4. Verify the spectrum of the Petersen graph using a hand calculation or
+   exact symbolic computation.
+5. In the proof above, identify exactly where the assumption $k>2$ is used.
+6. Explain why excluding one proposed construction method does not prove
+   that the object itself does not exist.
+
+
+* References
+
+#+begin_export latex
+\bibliographystyle{plainnat}
+\bibliography{../bibliography}
+#+end_export

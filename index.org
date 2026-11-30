@@ -1,0 +1,70 @@
+#+title: Graph Theory: Structures, Problems, and Connections
+#+subtitle: An undergraduate textbook for a third-year mathematics course
+#+author: Course notes
+#+date: \today
+#+setupfile: setup.org
+#+options: toc:3 num:t
+
+* Preface and how to use this book
+
+This book is designed for a third-year undergraduate course in graph theory.
+Its organizing principle is that graph theory is both a subject in its own
+right and a language through which questions from other areas of mathematics
+can be studied.
+
+The chapters are divided by teaching week.  Each source file in =weeks/= is
+intended to be independently exportable; this master file includes the
+contents of those sources in sequence.  The shared export configuration is
+in =setup.org=, and bibliographic data are stored in =bibliography.bib=.
+
+The Python examples are deliberately short.  They illustrate definitions,
+test small conjectures, and help students inspect examples.  They do not
+replace mathematical proofs.  Most examples use NetworkX; numerical linear
+algebra examples also use NumPy.
+
+* Course map
+
+| Week | Chapter | Main mathematical connection |
+|------+---------+------------------------------|
+|  1 | Foundations of graph theory | Mathematical language and proof |
+|  2 | Distance, trees, and connectivity | Structural graph theory |
+|  3 | The degree--diameter problem | Extremal counting |
+|  4 | Moore graphs and adjacency matrices | Linear algebra and spectra |
+|  5 | Beyond the Moore bound | Extremal constructions and defects |
+|  6 | Cayley graphs | Group theory |
+|  7 | Symmetry and geometry of Cayley graphs | Groups, metrics, automorphisms |
+|  8 | Random graphs | Probability |
+|  9 | Ramsey theory and the first-moment method | Probabilistic existence |
+| 10 | Matchings | Combinatorial optimization |
+| 11 | Hall's theorem | Systems of distinct representatives |
+| 12 | Flows and cuts | Optimization and duality |
+| 13 | Graphs as topological spaces | Homotopy and cycle spaces |
+| 14 | Simplicial complexes | Combinatorial topology |
+| 15 | Euler characteristic | Topological invariants |
+| 16 | Synthesis and further directions | Mathematical investigation |
+
+* Chapters
+
+#+include: "weeks/week-01-foundations.org" :only-contents t
+#+include: "weeks/week-02-distance-and-trees.org" :only-contents t
+#+include: "weeks/week-03-degree-diameter.org" :only-contents t
+#+include: "weeks/week-04-moore-graphs.org" :only-contents t
+#+include: "weeks/week-05-extremal-graphs.org" :only-contents t
+#+include: "weeks/week-06-cayley-graphs.org" :only-contents t
+#+include: "weeks/week-07-groups-and-graphs.org" :only-contents t
+#+include: "weeks/week-08-random-graphs.org" :only-contents t
+#+include: "weeks/week-09-ramsey-theory.org" :only-contents t
+#+include: "weeks/week-10-matchings.org" :only-contents t
+#+include: "weeks/week-11-hall-theorem.org" :only-contents t
+#+include: "weeks/week-12-optimization.org" :only-contents t
+#+include: "weeks/week-13-graphs-and-homotopy.org" :only-contents t
+#+include: "weeks/week-14-simplicial-complexes.org" :only-contents t
+#+include: "weeks/week-15-euler-characteristic.org" :only-contents t
+#+include: "weeks/week-16-projects-and-perspectives.org" :only-contents t
+
+* Bibliography
+
+#+begin_export latex
+\bibliographystyle{plainnat}
+\bibliography{bibliography}
+#+end_export

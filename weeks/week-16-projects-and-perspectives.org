@@ -1,0 +1,57 @@
+#+title: Week 16. Synthesis, Projects, and Further Directions
+#+setupfile: ../setup.org
+#+bibliography: ../bibliography.bib
+#+options: toc:3 num:t
+
+* A common language
+
+The course has used graph theory to connect several mathematical subjects.
+The same graph may be studied through its distance structure, its adjacency
+matrix, its automorphisms, its random generation, its matchings, or its
+topological realization.
+
+The goal of this final week is to practice moving between these viewpoints.
+
+* Suggested investigations
+
+1. **Moore graphs.** Explain the distance-layer bound and reconstruct the
+   eigenvalue restriction for diameter-two Moore graphs.  Summarize what
+   recent papers do and do not establish about degree 57.
+2. **Cayley graphs.** Compare two generating sets for the same finite group.
+   How do diameter, girth, and degree change?
+3. **Random graphs.** Use simulation to compare observed clique counts with
+   their expected values.  Explain why simulation does not prove an
+   existence theorem.
+4. **Matchings.** Model a real assignment problem and test Hall's condition.
+5. **Cycle spaces.** Construct a spanning forest and a fundamental-cycle
+   basis for a small graph.
+6. **Simplicial complexes.** Build two complexes with the same 1-skeleton
+   and compare their face numbers and Euler characteristics.
+
+* Expectations for a short mathematical presentation
+
+A good project should contain:
+- a clear question;
+- precise definitions and notation;
+- a small collection of informative examples;
+- at least one complete proof;
+- computational experiments, when appropriate, with code and reproducible
+  parameters;
+- a discussion of what the experiments establish and what they do not;
+- references to books or papers.
+
+* Further directions
+
+Topics beyond the scope of this course include spectral bounds for
+independence and chromatic numbers, random walks and expansion, planar
+duality, matroids, graph homology, discrete Morse theory, and topological
+combinatorics.  The references at the end of this book provide starting
+points for further study.
+
+
+* References
+
+#+begin_export latex
+\bibliographystyle{plainnat}
+\bibliography{../bibliography}
+#+end_export

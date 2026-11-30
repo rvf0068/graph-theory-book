@@ -1,0 +1,87 @@
+#+title: Week 10. Matchings and Assignments
+#+setupfile: ../setup.org
+#+bibliography: ../bibliography.bib
+#+options: toc:3 num:t
+
+* The assignment problem
+
+Suppose a set $X$ of students must be assigned distinct projects from a set
+$Y$.  Not every student is prepared to undertake every project.  Construct
+a bipartite graph with an edge $xy$ when student $x$ is eligible for
+project $y$.  An assignment without conflicts is a matching.
+
+* Definitions
+
+A matching is a set of pairwise vertex-disjoint edges.  A vertex is saturated
+by a matching if it is incident with one of its edges.  A matching is
+perfect if it saturates every vertex.  A matching is maximum if it has
+largest possible cardinality.  It is maximal if no edge can be added to it
+while retaining the matching property.  Maximum implies maximal, but the
+converse need not hold.
+
+* Augmenting paths
+
+Given a matching $M$, a path is $M$-alternating if its edges alternate
+between edges outside $M$ and edges in $M$.  An augmenting path begins and
+ends at unmatched vertices, with first and last edges outside $M$.
+Replacing the matched edges on such a path by its unmatched edges increases
+the matching size by one.
+
+#+begin_theorem
+A matching $M$ is maximum if and only if there is no $M$-augmenting path.
+#+end_theorem
+
+#+begin_proof
+If an augmenting path exists, toggling membership of its edges increases
+the size of the matching by one, so $M$ is not maximum.
+
+Conversely, suppose $M'$ is a matching with $|M'|>|M|$.  Consider the
+symmetric difference $M\triangle M'$.  Every vertex has degree at most
+two in this subgraph, so each component is an alternating path or an
+alternating cycle.  Since $M'$ has more edges overall, some path component
+contains one more edge of $M'$ than of $M$.  Its endpoints are unmatched
+by $M$, and it is an $M$-augmenting path.
+#+end_proof
+
+* Bipartite matching
+
+For bipartite graphs, matchings are especially important because they model
+assignments, scheduling, and resource allocation.  Hall's theorem, developed
+in the next chapter, gives an exact condition for a matching saturating one
+side.
+
+* Python example
+
+#+begin_src python :results output :exports both
+import networkx as nx
+
+B = nx.Graph()
+students = ["Ada", "Bert", "Cora"]
+projects = ["P", "Q", "R"]
+B.add_nodes_from(students, bipartite=0)
+B.add_nodes_from(projects, bipartite=1)
+B.add_edges_from([
+    ("Ada", "P"), ("Ada", "Q"),
+    ("Bert", "Q"), ("Bert", "R"),
+    ("Cora", "P"), ("Cora", "R")
+])
+
+M = nx.bipartite.maximum_matching(B, top_nodes=students)
+print("assignment:", {x: M[x] for x in students})
+#+end_src
+
+* Exercises
+
+1. Give an example of a maximal matching that is not maximum.
+2. Prove that toggling the edges of an augmenting path increases matching
+   size by one.
+3. Prove the symmetric-difference characterization used in the theorem.
+4. Model a small scheduling problem as a bipartite matching problem.
+
+
+* References
+
+#+begin_export latex
+\bibliographystyle{plainnat}
+\bibliography{../bibliography}
+#+end_export

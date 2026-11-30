@@ -1,0 +1,94 @@
+#+title: Week 14. Simplicial Complexes
+#+setupfile: ../setup.org
+#+bibliography: ../bibliography.bib
+#+options: toc:3 num:t
+
+* Why fill cycles?
+
+A graph records vertices and edges.  To record that a triangle is filled,
+rather than merely its boundary being present, we need a two-dimensional
+face.  Simplicial complexes provide a combinatorial language for vertices,
+edges, triangles, tetrahedra, and higher-dimensional analogues.
+
+* Simplices
+
+The standard $d$-simplex is the convex hull of $d+1$ affinely independent
+points.  Its faces are simplices of lower dimension.  Thus a 0-simplex is a
+point, a 1-simplex is a segment, a 2-simplex is a filled triangle, and a
+3-simplex is a solid tetrahedron.
+
+* Abstract simplicial complexes
+
+#+begin_definition
+An abstract simplicial complex $K$ on a finite vertex set $V$ is a
+collection of finite subsets of $V$ such that:
+1. every singleton $\{v\}$ with $v$ a vertex of $K$ belongs to $K$;
+2. if $\sigma\in K$ and $\tau\subseteq\sigma$, then $\tau\in K$.
+The elements of $K$ are called faces or simplices.
+#+end_definition
+
+A face with $d+1$ vertices has dimension $d$.  The dimension of $K$ is the
+maximum dimension of one of its faces.
+
+The 1-skeleton of a simplicial complex is the graph whose vertices are the
+0-faces and whose edges are the 1-faces.
+
+* Examples
+
+1. Three vertices with their three edges but without the 2-simplex form a
+   1-dimensional circle.
+2. Adding the 2-simplex fills the triangle and produces a disk.
+3. The boundary of a tetrahedron has four vertices, six edges, and four
+   triangular faces; its realization is a 2-sphere.
+4. Adding the 3-simplex fills the tetrahedron and produces a 3-ball.
+
+#+begin_export latex
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1,1.6);
+\draw[thick] (A)--(B)--(C)--cycle;
+\node[below left] at (A) {$v_1$};
+\node[below right] at (B) {$v_2$};
+\node[above] at (C) {$v_3$};
+\begin{scope}[xshift=4cm]
+\fill[gray!20] (A)--(B)--(C)--cycle;
+\draw[thick] (A)--(B)--(C)--cycle;
+\node[below left] at (A) {$v_1$};
+\node[below right] at (B) {$v_2$};
+\node[above] at (C) {$v_3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+#+end_export
+
+* A simplicial complex is more than its 1-skeleton
+
+The boundary of a tetrahedron and the graph $K_4$ have the same
+1-skeleton, but the boundary complex contains four 2-simplices while the
+graph regarded as a one-dimensional complex contains none.  Filling a
+triangle changes the topological space even though it does not change the
+vertices or edges.
+
+A simplicial complex can be specified by its facets (maximal faces), since
+all subsets of facets are then included automatically.
+
+* Exercises
+
+1. List all faces of the simplex on vertices $\{1,2,3\}$.
+2. Describe the boundary complex of a tetrahedron by listing its facets.
+3. Give two simplicial complexes with the same 1-skeleton but different
+   realizations.
+4. Prove that the intersection of two simplicial complexes on the same
+   vertex set is a simplicial complex.
+5. Explain why specifying a triangle requires its three edges and vertices
+   to be included.
+
+
+* References
+
+#+begin_export latex
+\bibliographystyle{plainnat}
+\bibliography{../bibliography}
+#+end_export
