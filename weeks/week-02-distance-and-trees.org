@@ -6,93 +6,68 @@
 * Distance in graphs
 
 #+begin_definition
-If $u$ and $v$ lie in the same connected component of $G$, the distance
-$\dist_G(u,v)$ is the length of a shortest $u$--$v$ path.  If no such path
-exists, the distance is conventionally $\infty$.
+If \\(u\\) and \\(v\\) lie in the same connected component of \\(G\\), the distance \\(\dist_G(u,v)\\) is the length of a shortest \\(u\\)--\\(v\\) path.  If no such path exists, the distance is conventionally \\(\infty\\).
 #+end_definition
 
-The eccentricity of $v$ is
-$e(v)=\max_{u\in V(G)}\dist(v,u)$ within a connected graph.  The radius
-and diameter are
+The eccentricity of \\(v\\) is \\(e(v)=\max_{u\in V(G)}\dist(v,u)\\) within a connected graph.  The radius and diameter are
 \[
 \mathrm{rad}(G)=\min_v e(v),\qquad
 \diam(G)=\max_v e(v).
 \]
-A central vertex has minimum eccentricity; a peripheral vertex has maximum
-eccentricity.
+A central vertex has minimum eccentricity; a peripheral vertex has maximum eccentricity.
 
-The girth $\girth(G)$ is the length of a shortest cycle.  A forest has
-infinite girth by convention.
+The girth \\(\girth(G)\\) is the length of a shortest cycle.  A forest has infinite girth by convention.
 
-#+begin_example
-For the path $P_n$, the diameter is $n-1$ and the radius is
-$\lfloor n/2\rfloor$.  For the cycle $C_n$, the diameter is
-$\lfloor n/2\rfloor$ and the girth is $n$.
-#+end_example
+#+begin_quote
+For the path \\(P_n\\), the diameter is \\(n-1\\) and the radius is \\(\lfloor n/2\rfloor\\).  For the cycle \\(C_n\\), the diameter is \\(\lfloor n/2\rfloor\\) and the girth is \\(n\\).
+#+end_quote
 
 * Trees
 
 #+begin_definition
-A tree is a connected graph containing no cycle.  A forest is an
-acyclic graph; its connected components are trees.
+A tree is a connected graph containing no cycle.  A forest is an acyclic graph; its connected components are trees.
 #+end_definition
 
 #+begin_theorem
-For a graph $T$ with $n$ vertices, the following are equivalent:
-1. $T$ is a tree.
-2. $T$ is connected and has $n-1$ edges.
-3. $T$ is acyclic and has $n-1$ edges.
+For a graph \\(T\\) with \\(n\\) vertices, the following are equivalent:
+1. \\(T\\) is a tree.
+2. \\(T\\) is connected and has \\(n-1\\) edges.
+3. \\(T\\) is acyclic and has \\(n-1\\) edges.
 4. Every two vertices are joined by exactly one path.
 #+end_theorem
 
 #+begin_proof
-We give the key implications.  If $T$ is a tree with at least two vertices,
-take a longest path.  Each endpoint has degree one: an extra neighbor
-outside the path would extend it, while an extra neighbor on the path would
-create a cycle.  Delete a leaf and its incident edge.  The remaining graph
-is still a tree.  Induction on $n$ gives $|E(T)|=n-1$.
+We give the key implications.  If \\(T\\) is a tree with at least two vertices, take a longest path.  Each endpoint has degree one: an extra neighbor outside the path would extend it, while an extra neighbor on the path would create a cycle.  Delete a leaf and its incident edge.  The remaining graph is still a tree.  Induction on \\(n\\) gives \\(|E(T)|=n-1\\).
 
-If a connected graph has a cycle, deleting one edge of that cycle leaves it
-connected.  Repeating this process produces a spanning tree, so every
-connected graph has at least $n-1$ edges; equality forces no edge to have
-been deleted and hence no cycle.
+If a connected graph has a cycle, deleting one edge of that cycle leaves it connected.  Repeating this process produces a spanning tree, so every connected graph has at least \\(n-1\\) edges; equality forces no edge to have been deleted and hence no cycle.
 
-An acyclic graph with $c$ components is a disjoint union of trees.  Applying
-the first result to each component gives $m=n-c$.  Thus if $m=n-1$, then
-$c=1$ and the graph is connected.
+An acyclic graph with \\(c\\) components is a disjoint union of trees.  Applying the first result to each component gives \\(m=n-c\\).  Thus if \\(m=n-1\\), then \\(c=1\\) and the graph is connected.
 
-Finally, if two distinct paths joined the same pair of vertices, their union
-would contain a cycle.  Conversely, in a connected acyclic graph there is
-at least one path between every pair and at most one.  This proves the
-equivalences.
+Finally, if two distinct paths joined the same pair of vertices, their union would contain a cycle.  Conversely, in a connected acyclic graph there is at least one path between every pair and at most one.  This proves the equivalences.
 #+end_proof
 
 * Spanning trees
 
 #+begin_definition
-A spanning tree of a connected graph $G$ is a subgraph that is a tree and
-contains every vertex of $G$.
+A spanning tree of a connected graph \\(G\\) is a subgraph that is a tree and contains every vertex of \\(G\\).
 #+end_definition
 
-Every connected graph has a spanning tree: repeatedly delete an edge from
-a cycle.  This operation preserves connectedness and terminates because
-the graph is finite.  The resulting connected acyclic spanning subgraph is
-a spanning tree.
+Every connected graph has a spanning tree: repeatedly delete an edge from a cycle.  This operation preserves connectedness and terminates because the graph is finite.  The resulting connected acyclic spanning subgraph is a spanning tree.
 
 #+begin_export latex
 \begin{center}
 \begin{tikzpicture}[scale=1, every node/.style={circle,draw,inner sep=2pt}]
-\node (a) at (0,0) {$a$}; \node (b) at (1.5,1) {$b$};
-\node (c) at (3,0) {$c$}; \node (d) at (1.5,-1) {$d$};
-\node (e) at (4.5,1) {$e$};
+\node (a) at (0,0) {\\(a\\)}; \node (b) at (1.5,1) {\\(b\\)};
+\node (c) at (3,0) {\\(c\\)}; \node (d) at (1.5,-1) {\\(d\\)};
+\node (e) at (4.5,1) {\\(e\\)};
 \draw (a)--(b)--(c)--(d)--(a);
 \draw (b)--(d) (c)--(e) (b)--(e);
 \end{tikzpicture}
 \quad
 \begin{tikzpicture}[scale=1, every node/.style={circle,draw,inner sep=2pt}]
-\node (a) at (0,0) {$a$}; \node (b) at (1.5,1) {$b$};
-\node (c) at (3,0) {$c$}; \node (d) at (1.5,-1) {$d$};
-\node (e) at (4.5,1) {$e$};
+\node (a) at (0,0) {\\(a\\)}; \node (b) at (1.5,1) {\\(b\\)};
+\node (c) at (3,0) {\\(c\\)}; \node (d) at (1.5,-1) {\\(d\\)};
+\node (e) at (4.5,1) {\\(e\\)};
 \draw[thick] (a)--(b)--(c)--(e);
 \draw[thick] (a)--(d);
 \end{tikzpicture}
@@ -113,19 +88,19 @@ An edge of a graph is a bridge if and only if it belongs to no cycle.
 #+end_proposition
 
 #+begin_proof
-If an edge $uv$ lies on a cycle, the remainder of that cycle gives a
-$u$--$v$ path after deleting the edge.  Any path that formerly used the
+If an edge \\(uv\\) lies on a cycle, the remainder of that cycle gives a
+\\(u\\)--\\(v\\) path after deleting the edge.  Any path that formerly used the
 edge can replace that step by this alternate path, so connected components
 do not split.
 
-Conversely, if $uv$ lies on no cycle, there is no alternate $u$--$v$ path.
-Deleting $uv$ therefore separates $u$ from $v$ in their former component.
+Conversely, if \\(uv\\) lies on no cycle, there is no alternate \\(u\\)--\\(v\\) path.
+Deleting \\(uv\\) therefore separates \\(u\\) from \\(v\\) in their former component.
 #+end_proof
 
 * Breadth-first search and distance layers
 
-Fix a root $r$.  The $i$th distance layer is
-$L_i(r)=\{v:\dist(r,v)=i\}$.  Every edge joins vertices in the same or
+Fix a root \\(r\\).  The \\(i\\)th distance layer is
+\\(L_i(r)=\{v:\dist(r,v)=i\}\\).  Every edge joins vertices in the same or
 consecutive layers.  Breadth-first search (BFS) discovers vertices in
 nondecreasing distance from the root and constructs a shortest-path tree.
 
@@ -153,8 +128,8 @@ print("girth:", girth)
 3. Prove that a connected graph is a tree if and only if each edge is a
    bridge.
 4. Determine the radius and diameter of a complete bipartite graph
-   $K_{m,n}$.
-5. Show that every connected graph has at least $n-1$ edges, with equality
+   \\(K_{m,n}\\).
+5. Show that every connected graph has at least \\(n-1\\) edges, with equality
    exactly for trees.
 6. Use BFS to find shortest paths in a graph of your choice; explain why the
    search order guarantees shortest-path distances.
