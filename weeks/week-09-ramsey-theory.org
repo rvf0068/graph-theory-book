@@ -53,6 +53,10 @@ for n in range(8, 20):
     print(n, expected_bad_sets(n, 4))
 #+end_src
 
+* A recent random Ramsey theorem
+
+Alvarado, Kohayakawa, Morris, and Mota (2026) prove a canonical Ramsey theorem for even cycles in random graphs: above an explicit sparsity threshold, almost every random graph has the property that every edge-colouring contains a copy of the cycle with one of the canonical colour patterns. This extends the kind of existence question considered in this chapter from complete graphs to sparse random graphs \citep{AlvaradoEtAl2026}. The result is substantially more advanced than the first-moment calculation above, but makes a good reading project.
+
 * Exercises
 
 1. Use the recurrence to prove $R(3,3)\leq6$.
