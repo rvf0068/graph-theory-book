@@ -140,7 +140,7 @@ multiplicity argument in the theorem is independent of numerical software.
  {\pgfmathtruncatemacro{\j}{mod(\i+1,5)}
   \draw (o\i)--(o\j);}
 \foreach \i/\a in {0/90,1/18,2/-54,3/-126,4/162}
- {\node (i\i) at (\a:0.72) {$\i'$};}
+ {\node (i\i) at (\a:0.72) {\(\i'\)};}
 \foreach \i in {0,1,2,3,4}
  {\pgfmathtruncatemacro{\j}{mod(\i+2,5)}
   \draw (i\i)--(i\j);
@@ -155,14 +155,14 @@ The adjacency spectrum raises questions beyond the classification of Moore graph
 
 * Exercises
 
-1. Prove that the adjacency matrix of a $k$-regular graph has eigenvalue
-   $k$ with eigenvector $\mathbf{1}$.
+1. Prove that the adjacency matrix of a \(k\)-regular graph has eigenvalue
+   \(k\) with eigenvector \(\mathbf{1}\).
 2. Show that the eigenvalues of a real symmetric matrix are real.
 3. Derive the adjacency-matrix identity for a strongly regular graph with
-   general parameters $(v,k,\lambda,\mu)$.
+   general parameters \((v,k,\lambda,\mu)\).
 4. Verify the spectrum of the Petersen graph using a hand calculation or
    exact symbolic computation.
-5. In the proof above, identify exactly where the assumption $k>2$ is used.
+5. In the proof above, identify exactly where the assumption \(k>2\) is used.
 6. Explain why excluding one proposed construction method does not prove
    that the object itself does not exist.
 
