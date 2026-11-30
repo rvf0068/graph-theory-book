@@ -54,7 +54,7 @@ for name, G in [("cycle C6", nx.cycle_graph(6)),
    group action.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
