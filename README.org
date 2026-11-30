@@ -5,13 +5,9 @@
 
 * Graph Theory: Structures, Problems, and Connections
 
-This repository contains an evolving undergraduate textbook for a third-year
-graph theory course.  It emphasizes connections with linear algebra, group
-theory, probability, combinatorial optimization, and combinatorial topology.
+This repository contains an evolving undergraduate textbook for a third-year graph theory course.  It emphasizes connections with linear algebra, group theory, probability, combinatorial optimization, and combinatorial topology.
 
-The book is written in Emacs Org mode.  Each week has a self-contained source
-file in =weeks/= and can be exported independently.  The master file
-[[file:index.org][index.org]] includes the weekly sources in order.
+The book is written in Emacs Org mode.  Each week has a self-contained source file in =weeks/= and can be exported independently.  The master file [[file:index.org][index.org]] includes the weekly sources in order.
 
 * Repository layout
 
@@ -28,8 +24,10 @@ With GNU Emacs, Org mode, LaTeX, and TikZ installed:
 
 #+begin_src sh
 make book
+make book
+make all-weeks
 make week N=04
-python -m pip install -r python-requirements.txt
+make check-org-style
 make check-python
 #+end_src
 
@@ -49,6 +47,6 @@ instances and supports experimentation, but it does not replace proof.
 
 * Status
 
-This is a first working draft.  Chapter content, proofs, figures, code,
+A GitHub Actions workflow builds the complete book and every weekly chapter as PDFs on pushes and pull requests.  The generated PDFs are uploaded as workflow artifacts.  This is a first working draft.  Chapter content, proofs, figures, code,
 references, and the export process will be reviewed and expanded iteratively.
 Please report suspected errors and export problems through GitHub issues.
