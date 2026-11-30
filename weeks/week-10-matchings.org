@@ -49,6 +49,10 @@ M = nx.bipartite.maximum_matching(B, top_nodes=students)
 print("assignment:", {x: M[x] for x in students})
 #+end_src
 
+* Recent perspectives on matching theory
+
+Matching theory is both a classical subject and a source of techniques used throughout combinatorics. Seb\H{o} (2026) surveys the influence of matching problems on graph theory, linear algebra, and polynomial methods. For a more focused result, Kostochka, West, and Xiang (2024) obtain sharp lower bounds on the number of maximum matchings in bipartite multigraphs. These papers suggest further questions beyond finding one maximum matching: how many are there, and how are they distributed? \citep{Sebo2026,KostochkaWestXiang2024}
+
 * Exercises
 
 1. Give an example of a maximal matching that is not maximum.
