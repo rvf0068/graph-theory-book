@@ -77,7 +77,7 @@ print("minimum cut:", cut_value)
 4. Find a network in which the minimum cut is not unique.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
