@@ -60,7 +60,7 @@ Many applications attach preferences or utilities to the possible partners of ea
 
 * Exercises
 
-1. Prove $\nu(G)\leq\tau(G)$ for every graph.
+1. Prove \(\nu(G)\leq\tau(G)\) for every graph.
 2. Use an alternating-path argument to construct a minimum vertex cover
    in a bipartite graph.
 3. Translate a matching problem into a unit-capacity flow network.
