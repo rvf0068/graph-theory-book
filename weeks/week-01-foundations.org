@@ -57,9 +57,7 @@ For every finite graph \\(G=(V,E)\\),
 #+end_theorem
 
 #+begin_proof
-Count incidences \\((v,e)\\) with \\(v\\) an endpoint of \\(e\\).  Counting first by
-vertices gives \\(\sum_v d(v)\\).  Every edge has exactly two endpoints, so
-counting by edges gives \\(2|E|\\).  The two counts concern the same finite set.
+Count incidences \\((v,e)\\) with \\(v\\) an endpoint of \\(e\\).  Counting first by vertices gives \\(\sum_v d(v)\\).  Every edge has exactly two endpoints, so counting by edges gives \\(2|E|\\).  The two counts concern the same finite set.
 #+end_proof
 
 #+begin_corollary
@@ -67,32 +65,22 @@ Every finite graph has an even number of vertices of odd degree.
 #+end_corollary
 
 #+begin_proof
-The sum of all degrees is even.  The sum of the even degrees is even, so the
-sum of the odd degrees is even.  A sum of integers is even precisely when
-it contains an even number of odd summands.
+The sum of all degrees is even.  The sum of the even degrees is even, so the sum of the odd degrees is even.  A sum of integers is even precisely when it contains an even number of odd summands.
 #+end_proof
 
 * Subgraphs and isomorphism
 
 #+begin_definition
-A graph \\(H\\) is a subgraph of \\(G\\) if \\(V(H)\subseteq V(G)\\) and
-\\(E(H)\subseteq E(G)\\).  For \\(S\subseteq V(G)\\), the induced subgraph
-\\(G[S]\\) has vertex set \\(S\\) and contains every edge of \\(G\\) whose two endpoints
-belong to \\(S\\).
+A graph \\(H\\) is a subgraph of \\(G\\) if \\(V(H)\subseteq V(G)\\) and \\(E(H)\subseteq E(G)\\).  For \\(S\subseteq V(G)\\), the induced subgraph \\(G[S]\\) has vertex set \\(S\\) and contains every edge of \\(G\\) whose two endpoints belong to \\(S\\).
 #+end_definition
 
 #+begin_definition
-Two graphs \\(G\\) and \\(H\\) are isomorphic if there is a bijection
-\\(\varphi:V(G)\to V(H)\\) such that
-\\(uv\in E(G)\\) if and only if
-\\(\varphi(u)\varphi(v)\in E(H)\\).
+Two graphs \\(G\\) and \\(H\\) are isomorphic if there is a bijection \\(\varphi:V(G)\to V(H)\\) such that \\(uv\in E(G)\\) if and only if \\(\varphi(u)\varphi(v)\in E(H)\\).
 #+end_definition
 
-An isomorphism preserves graph properties expressible purely in terms of
-incidence: degrees, numbers of vertices and edges, connectedness, distances,
-and cycles.  A drawing may look different while representing the same graph.
+An isomorphism preserves graph properties expressible purely in terms of incidence: degrees, numbers of vertices and edges, connectedness, distances, and cycles.  A drawing may look different while representing the same graph.
 
-#+begin_example
+#+begin_quote
 The cycle \\(C_4\\) and the complete bipartite graph \\(K_{2,2}\\) are isomorphic.
 The cycle \\(C_5\\) and the complete graph \\(K_5\\) are not: their degree sequences
 are different.
