@@ -81,7 +81,7 @@ print("isomorphic to C8:", nx.is_isomorphic(G, nx.cycle_graph(8)))
    graph while preserving the underlying group.
 
 
-* References
+* References :localbib:
 
 #+begin_export latex
 \bibliographystyle{plainnat}
