@@ -66,6 +66,10 @@ description: a connected graph is homotopy equivalent to a wedge of
 $\beta_1(G)$ circles.  For an introduction to the general language, see
 \citep{Hatcher2002}; for combinatorial methods, see \citep{Kozlov2008}.
 
+* A glimpse of discrete Morse theory
+
+The spanning-tree contraction gives a complete and elementary description of the homotopy type of a graph. For higher-dimensional simplicial complexes, discrete Morse theory provides a combinatorial way to simplify a complex while preserving its homotopy type. Fernández (2026) develops a strong version of discrete Morse theory based on internal strong collapses and gives an algorithm for simplifying finite simplicial complexes. This is a natural direction to pursue after the cycle-space and homotopy arguments of this chapter \citep{Fernandez2026}.
+
 * Exercises
 
 1. Compute the cycle rank of a graph with $c$ components using a spanning
