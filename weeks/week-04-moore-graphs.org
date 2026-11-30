@@ -57,14 +57,11 @@ The case \\(k=2\\) is the 5-cycle, so assume \\(k>2\\).  Let \\(\mathbf{1}\\) be
 
 On this subspace, \\(J\\) acts as zero.  The matrix identity therefore gives
 \[
-A^2+A-(k-1)I=0
-\quad\text{on }\mathbf{1}^{\perp}.
+A^2+A-(k-1)I=0 \quad\text{on }\mathbf{1}^{\perp}.
 \]
 Every eigenvalue of \\(A\\) on this subspace is a root of \\(x^2+x-(k-1)=0\\), hence is one of
 \[
-r=\frac{-1+t}{2},\qquad
-s=\frac{-1-t}{2},\qquad
-t=\sqrt{4k-3}.
+r=\frac{-1+t}{2},\qquad s=\frac{-1-t}{2},\qquad t=\sqrt{4k-3}.
 \]
 Let \\(f\\) and \\(g\\) be the multiplicities of \\(r\\) and \\(s\\), respectively. Then
 \[
@@ -74,8 +71,7 @@ because the full graph has \\(k^2+1\\) vertices and the eigenvalue \\(k\\) occur
 
 The trace of an adjacency matrix is zero.  Thus
 \[
-0=\operatorname{tr}(A)=k+fr+gs
- =k-\frac{k^2}{2}+\frac{t(f-g)}{2},
+0=\operatorname{tr}(A)=k+fr+gs =k-\frac{k^2}{2}+\frac{t(f-g)}{2},
 \]
 so
 \[
@@ -128,8 +124,7 @@ print("diameter:", nx.diameter(G))
 print("eigenvalues (rounded):", np.rint(eigenvalues).astype(int))
 #+end_src
 
-The computation is a useful check on the spectral statement, but the
-multiplicity argument in the theorem is independent of numerical software.
+The computation is a useful check on the spectral statement, but the multiplicity argument in the theorem is independent of numerical software.
 
 #+begin_export latex
 \begin{center}
@@ -155,16 +150,12 @@ The adjacency spectrum raises questions beyond the classification of Moore graph
 
 * Exercises
 
-1. Prove that the adjacency matrix of a \(k\)-regular graph has eigenvalue
-   \(k\) with eigenvector \(\mathbf{1}\).
+1. Prove that the adjacency matrix of a \(k\)-regular graph has eigenvalue \(k\) with eigenvector \(\mathbf{1}\).
 2. Show that the eigenvalues of a real symmetric matrix are real.
-3. Derive the adjacency-matrix identity for a strongly regular graph with
-   general parameters \((v,k,\lambda,\mu)\).
-4. Verify the spectrum of the Petersen graph using a hand calculation or
-   exact symbolic computation.
+3. Derive the adjacency-matrix identity for a strongly regular graph with general parameters \((v,k,\lambda,\mu)\).
+4. Verify the spectrum of the Petersen graph using a hand calculation or exact symbolic computation.
 5. In the proof above, identify exactly where the assumption \(k>2\) is used.
-6. Explain why excluding one proposed construction method does not prove
-   that the object itself does not exist.
+6. Explain why excluding one proposed construction method does not prove that the object itself does not exist.
 
 
 * References :localbib:
