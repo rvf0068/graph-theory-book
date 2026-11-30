@@ -43,6 +43,10 @@ For a finite simplicial complex, the Euler characteristic can also be expressed 
 \]
 This formula is a preview of simplicial homology.  In the examples above, the circle has \\(\beta_0=1,\beta_1=1\\); the sphere has \\(\beta_0=1,\beta_2=1\\); and a contractible ball has \\(\beta_0=1\\) and all higher Betti numbers zero.  A detailed development belongs to a course in algebraic topology; see \citep{Hatcher2002,Kozlov2008}.
 
+* Recent directions in discrete Morse theory
+
+Euler characteristic is one of the first invariants that can be computed from the face numbers of a complex. More refined information comes from homology and discrete Morse theory. Zheng (2024) studies persistent pairs for discrete Morse functions and relates certain connectivity properties to the Euler characteristic in the one-dimensional case. Knudson and Scoville (2026) develop discrete Morse theory for open simplicial complexes and relate gradient vector fields to Borel--Moore homology. These are advanced extensions of the elementary face-counting ideas in this chapter \citep{Zheng2024,KnudsonScoville2026}.
+
 * Exercises
 
 1. Compute the Euler characteristic of the boundary of a triangle, the filled triangle, and the boundary of a tetrahedron.
