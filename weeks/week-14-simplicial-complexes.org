@@ -53,14 +53,9 @@ The 1-skeleton of a simplicial complex is the graph whose vertices are the 0-fac
 
 * A simplicial complex is more than its 1-skeleton
 
-The boundary of a tetrahedron and the graph \\(K_4\\) have the same
-1-skeleton, but the boundary complex contains four 2-simplices while the
-graph regarded as a one-dimensional complex contains none.  Filling a
-triangle changes the topological space even though it does not change the
-vertices or edges.
+The boundary of a tetrahedron and the graph \\(K_4\\) have the same 1-skeleton, but the boundary complex contains four 2-simplices while the graph regarded as a one-dimensional complex contains none.  Filling a triangle changes the topological space even though it does not change the vertices or edges.
 
-A simplicial complex can be specified by its facets (maximal faces), since
-all subsets of facets are then included automatically.
+A simplicial complex can be specified by its facets (maximal faces), since all subsets of facets are then included automatically.
 
 * Recent examples of combinatorial topology
 
@@ -70,12 +65,9 @@ A useful family of examples comes from *matching complexes*: the simplicial comp
 
 1. List all faces of the simplex on vertices \\(\{1,2,3\}\\).
 2. Describe the boundary complex of a tetrahedron by listing its facets.
-3. Give two simplicial complexes with the same 1-skeleton but different
-   realizations.
-4. Prove that the intersection of two simplicial complexes on the same
-   vertex set is a simplicial complex.
-5. Explain why specifying a triangle requires its three edges and vertices
-   to be included.
+3. Give two simplicial complexes with the same 1-skeleton but different realizations.
+4. Prove that the intersection of two simplicial complexes on the same vertex set is a simplicial complex.
+5. Explain why specifying a triangle requires its three edges and vertices to be included.
 
 
 * References :localbib:
