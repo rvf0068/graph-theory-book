@@ -9,25 +9,25 @@ The probabilistic method proves that an object exists by showing that a randomly
 
 * The random graph model
 
-The binomial random graph \\(G(n,p)\\) has vertex set \\([n]\\), and each of the \\(\binom{n}{2}\\) possible edges is included independently with probability \\(p\\).
+The binomial random graph \(G(n,p)\) has vertex set \([n]\), and each of the \(\binom{n}{2}\) possible edges is included independently with probability \(p\).
 
 The expected number of edges is
 \[
 \mathbb{E}[|E(G(n,p))|]=p\binom{n}{2}.
 \]
-For a fixed graph \\(H\\) with \\(v(H)\\) vertices and \\(e(H)\\) edges, the expected number of labelled copies on chosen vertex sets can be calculated by indicator random variables.
+For a fixed graph \(H\) with \(v(H)\) vertices and \(e(H)\) edges, the expected number of labelled copies on chosen vertex sets can be calculated by indicator random variables.
 
 * Indicator variables
 
-For each candidate subgraph \\(H_i\\), let \\(X_i\\) be 1 if the candidate occurs and 0 otherwise.  Then \\(X=\sum_i X_i\\) counts the occurrences and linearity of expectation gives
+For each candidate subgraph \(H_i\), let \(X_i\) be 1 if the candidate occurs and 0 otherwise.  Then \(X=\sum_i X_i\) counts the occurrences and linearity of expectation gives
 \[
 \mathbb{E}[X]=\sum_i\mathbb{E}[X_i],
 \]
-without requiring independence among the \\(X_i\\).
+without requiring independence among the \(X_i\).
 
 * First-moment principle
 
-If \\(X\\) is a nonnegative integer-valued random variable and \\(\mathbb{E}[X]<1\\), then \\(\mathbb{P}(X=0)>0\\).  Indeed, if \\(X\geq1\\) always, its expectation would be at least 1.  This simple observation is the engine of many existence proofs.
+If \(X\) is a nonnegative integer-valued random variable and \(\mathbb{E}[X]<1\), then \(\mathbb{P}(X=0)>0\).  Indeed, if \(X\geq1\) always, its expectation would be at least 1.  This simple observation is the engine of many existence proofs.
 
 * Python experiment
 
