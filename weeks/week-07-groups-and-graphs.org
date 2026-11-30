@@ -40,10 +40,8 @@ Cayley graphs form a natural setting in which algebraic symmetry controls graph 
 
 1. Show that automorphisms preserve degrees and distances.
 2. Prove that every Cayley graph is vertex-transitive.
-3. Find a graph that is vertex-transitive but not obviously a Cayley graph;
-   investigate its automorphism group.
-4. Explain the difference between a transitive group action and a regular
-   group action.
+3. Find a graph that is vertex-transitive but not obviously a Cayley graph; investigate its automorphism group.
+4. Explain the difference between a transitive group action and a regular group action.
 
 
 * References :localbib:
