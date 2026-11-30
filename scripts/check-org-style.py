@@ -18,12 +18,13 @@ ROOT = Path(__file__).resolve().parents[1]
 ORG_FILES = sorted(ROOT.rglob("*.org"))
 
 INLINE_DOLLAR_MATH = re.compile(r"(?<!\\)\$(?!\$)[^$\n]+(?<!\\)\$(?!\$)")
+DOUBLE_BACKSLASH_MATH = re.compile(r"\\\\[()]")
 SOURCE_BEGIN = re.compile(r"^#\+begin_src\b", re.IGNORECASE)
 SOURCE_END = re.compile(r"^#\+end_src\b", re.IGNORECASE)
 EXPORT_BEGIN = re.compile(r"^#\+begin_export\b", re.IGNORECASE)
 EXPORT_END = re.compile(r"^#\+end_export\b", re.IGNORECASE)
-RAW_BEGIN = re.compile(r"^#\+begin_(comment|verbatim)\b", re.IGNORECASE)
-RAW_END = re.compile(r"^#\+end_(comment|verbatim)\b", re.IGNORECASE)
+RAW_BEGIN = re.compile(r"^#\+begin_(comment|verbatim|example)\b", re.IGNORECASE)
+RAW_END = re.compile(r"^#\+end_(comment|verbatim|example)\b", re.IGNORECASE)
 LIST_ITEM = re.compile(r"^\s*(?:[-+]\s+|\d+[.)]\s+)")
 HEADING = re.compile(r"^\*+\s")
 DISPLAY_ENV_BEGIN = re.compile(
@@ -47,6 +48,11 @@ def check(path: Path) -> list[str]:
             errors.append(
                 f"{path.relative_to(ROOT)}:{line_no}: "
                 "use \\(...\\), not $...$, for inline mathematics"
+            )
+        if DOUBLE_BACKSLASH_MATH.search(line):
+            errors.append(
+                f"{path.relative_to(ROOT)}:{line_no}: "
+                "use a single backslash in inline math delimiters: \\(...\\)"
             )
 
     for number, line in enumerate(lines, start=1):
