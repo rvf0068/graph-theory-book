@@ -8,20 +8,11 @@
 
 * Preface and how to use this book
 
-This book is designed for a third-year undergraduate course in graph theory.
-Its organizing principle is that graph theory is both a subject in its own
-right and a language through which questions from other areas of mathematics
-can be studied.
+This book is designed for a third-year undergraduate course in graph theory. Its organizing principle is that graph theory is both a subject in its own right and a language through which questions from other areas of mathematics can be studied.
 
-The chapters are divided by teaching week.  Each source file in =weeks/= is
-intended to be independently exportable; this master file includes the
-contents of those sources in sequence.  The shared export configuration is
-in =setup.org=, and bibliographic data are stored in =bibliography.bib=.
+The chapters are divided by teaching week.  Each source file in =weeks/= is intended to be independently exportable; this master file includes the contents of those sources in sequence.  The shared export configuration is in =setup.org=, and bibliographic data are stored in =bibliography.bib=.
 
-The Python examples are deliberately short.  They illustrate definitions,
-test small conjectures, and help students inspect examples.  They do not
-replace mathematical proofs.  Most examples use NetworkX; numerical linear
-algebra examples also use NumPy.
+The Python examples are deliberately short.  They illustrate definitions, test small conjectures, and help students inspect examples.  They do not replace mathematical proofs.  Most examples use NetworkX; numerical linear algebra examples also use NumPy.
 
 * Course map
 
