@@ -63,7 +63,7 @@ Two topological spaces are homotopy equivalent if each can be continuously
 deformed to the other through maps whose composites are homotopic to the
 identity maps.  For graphs, the spanning-forest argument gives a concrete
 description: a connected graph is homotopy equivalent to a wedge of
-$\beta_1(G)$ circles.  For an introduction to the general language, see
+\(\beta_1(G)\) circles.  For an introduction to the general language, see
 \citep{Hatcher2002}; for combinatorial methods, see \citep{Kozlov2008}.
 
 * A glimpse of discrete Morse theory
@@ -72,7 +72,7 @@ The spanning-tree contraction gives a complete and elementary description of the
 
 * Exercises
 
-1. Compute the cycle rank of a graph with $c$ components using a spanning
+1. Compute the cycle rank of a graph with \(c\) components using a spanning
    forest.
 2. Prove that every nonempty forest has a vertex of degree at most one.
 3. Find a basis for the cycle space of a square with one diagonal.
