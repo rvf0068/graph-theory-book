@@ -81,9 +81,8 @@ Two graphs \\(G\\) and \\(H\\) are isomorphic if there is a bijection \\(\varphi
 An isomorphism preserves graph properties expressible purely in terms of incidence: degrees, numbers of vertices and edges, connectedness, distances, and cycles.  A drawing may look different while representing the same graph.
 
 #+begin_quote
-The cycle \\(C_4\\) and the complete bipartite graph \\(K_{2,2}\\) are isomorphic.
-The cycle \\(C_5\\) and the complete graph \\(K_5\\) are not: their degree sequences are different.
-#+end_example
+The cycle \\(C_4\\) and the complete bipartite graph \\(K_{2,2}\\) are isomorphic. The cycle \\(C_5\\) and the complete graph \\(K_5\\) are not: their degree sequences are different.
+#+end_quote
 
 * Walks, paths, and cycles
 
