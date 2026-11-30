@@ -29,6 +29,19 @@ A good project should contain:
 - a discussion of what the experiments establish and what they do not;
 - references to books or papers.
 
+* Suggested recent reading by theme
+
+The following papers can serve as starting points for short student presentations or guided reading:
+
+- **Degree--diameter and extremal graphs:** Comellas (2025), and Chakraborti et al. (2026/2027).
+- **Spectral graph theory:** Koval and Kwan (2024), and Byrne, Desai, and Tait (2026).
+- **Cayley graphs:** Evans and Poto{\v c}nik (2026).
+- **Random graphs and Ramsey theory:** Kam{\v c}ev and Schacht (2025), and Alvarado et al. (2026).
+- **Matching theory:** Seb{\H o} (2026), and Kostochka, West, and Xiang (2024).
+- **Combinatorial topology:** Fern{\'a}ndez (2026), and Mondal, Mukherjee, and Saha (2024).
+
+The papers vary considerably in difficulty. The purpose of this list is not to assign every paper as required reading, but to show that each course connection continues to support active research.
+
 * Further directions
 
 Topics beyond the scope of this course include spectral bounds for independence and chromatic numbers, random walks and expansion, planar duality, matroids, graph homology, discrete Morse theory, and topological combinatorics.  The references at the end of this book provide starting points for further study.
